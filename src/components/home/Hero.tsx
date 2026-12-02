@@ -50,7 +50,7 @@ export default function Hero() {
   useStage(
     root,
     { shape: "orb", x: 0.4, y: 0.06, scale: 1.2, spin: 0.14, warm: 0.42, opacity: 1 },
-    { x: 0, y: 0.3, scale: 0.78, opacity: 0.9 },
+    { x: 0.18, y: 0.46, scale: 0.7, opacity: 0.75 },
   );
 
   useEffect(() => {

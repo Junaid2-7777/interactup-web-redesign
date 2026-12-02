@@ -84,7 +84,7 @@ export default function Programs() {
 
         <div
           ref={track}
-          className="no-scrollbar flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-[var(--gutter)] will-change-transform lg:snap-none lg:overflow-visible"
+          className="no-scrollbar flex snap-x snap-mandatory scroll-px-[var(--gutter)] items-stretch gap-4 overflow-x-auto px-[var(--gutter)] will-change-transform lg:snap-none lg:overflow-visible"
           data-lenis-prevent-touch
         >
           <div className="flex w-[82vw] shrink-0 snap-start flex-col justify-center pr-10 sm:w-[60vw] lg:w-[46vw]">

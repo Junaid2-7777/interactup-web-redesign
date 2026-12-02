@@ -25,6 +25,7 @@ export default function Preloader() {
     let done = false;
     let wi = 0;
     const started = performance.now();
+    let lastTick = started;
 
     const fonts = document.fonts?.ready ?? Promise.resolve();
     fonts.then(() => (target = Math.max(target, 55)));
@@ -64,7 +65,10 @@ export default function Preloader() {
       if (stageLive.ready) target = 100;
       else if (elapsed > 6500) target = 100; // never trap a visitor behind a slow GPU
       else target = Math.max(target, Math.min(88, 12 + elapsed / 45));
-      state.v += (target - state.v) * 0.075;
+      const now = performance.now();
+      const dt = Math.min((now - lastTick) / 1000, 1);
+      lastTick = now;
+      state.v += (target - state.v) * (1 - Math.exp(-dt * 4.6)); // frame-rate independent
       if (target === 100 && state.v > 99.4) state.v = 100;
       const v = Math.round(state.v);
       if (num.current) num.current.textContent = String(v).padStart(3, "0");

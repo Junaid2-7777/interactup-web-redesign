@@ -93,12 +93,14 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Magnetic className="hidden sm:inline-block">
-              <a href={LINKS.whatsappCommunity} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
-                <span>Join free</span>
-                <Arrow />
-              </a>
-            </Magnetic>
+            <div className="hidden sm:block">
+              <Magnetic>
+                <a href={LINKS.whatsappCommunity} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                  <span>Join free</span>
+                  <Arrow />
+                </a>
+              </Magnetic>
+            </div>
             <Magnetic>
               <button
                 type="button"

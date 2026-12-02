@@ -120,7 +120,10 @@ export default function Ladder({ eyebrow = "06" }: { eyebrow?: string }) {
                 </div>
                 <div className="mt-4 flex justify-between">
                   {LADDER.slice(1).map((r) => (
-                    <span key={r.id} className="label w-11 text-center text-[0.55rem] text-mute sm:w-16 sm:text-[0.625rem] lg:w-20">{r.name}</span>
+                    <span key={r.id} className="label w-11 text-center text-[0.55rem] text-mute sm:w-16 sm:text-[0.625rem] lg:w-20">
+                      <span className="sm:hidden">{r.name[0]} {r.name.split(" ")[1]}</span>
+                      <span className="hidden sm:inline">{r.name}</span>
+                    </span>
                   ))}
                 </div>
               </div>
