@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { app, gsap, registerGsap, ScrollTrigger } from "@/lib/app";
+import { gsap, registerGsap } from "@/lib/app";
 import { PROGRAMS, TRACKS, type Program } from "@/lib/site";
 import { Arrow, Btn, Eyebrow, TLink, useStage } from "@/components/ui";
 

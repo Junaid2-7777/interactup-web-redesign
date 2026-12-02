@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { app, gsap, isTouch, onReveal, ScrollTrigger, SplitText, registerGsap } from "@/lib/app";
@@ -205,7 +205,12 @@ export function Reveal({
     };
   }, [by, delay, duration, stagger, start]);
 
-  return createElement(as, { ref, className, style, "data-reveal": "" }, children);
+  const Tag = as as ElementType;
+  return (
+    <Tag ref={ref} className={className} style={style} data-reveal="">
+      {children}
+    </Tag>
+  );
 }
 
 /** Fade + rise for blocks. With `stagger`, animates direct children in sequence. */
@@ -220,7 +225,7 @@ export function Fade({
   start = "top 90%",
   id,
 }: {
-  as?: Tag | "section" | "ul" | "li" | "article";
+  as?: Tag | "section" | "ul" | "ol" | "li" | "article";
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -259,7 +264,12 @@ export function Fade({
       ctx.revert();
     };
   }, [delay, stagger, start, y]);
-  return createElement(as, { ref, className, style, id, "data-fade": "" }, children);
+  const Tag = as as ElementType;
+  return (
+    <Tag ref={ref} className={className} style={style} id={id} data-fade="">
+      {children}
+    </Tag>
+  );
 }
 
 /** Hairline that draws itself in. */

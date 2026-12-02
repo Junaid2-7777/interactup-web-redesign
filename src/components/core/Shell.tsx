@@ -57,7 +57,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
     try {
       const saved = localStorage.getItem("iu:persona") as PersonaId | null;
-      if (saved) setPersonaState(saved);
+      if (saved) requestAnimationFrame(() => setPersonaState(saved));
     } catch {}
 
     return () => {
