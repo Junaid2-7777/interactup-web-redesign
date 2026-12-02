@@ -51,6 +51,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     gsap.ticker.lagSmoothing(0);
     lenis.stop();
 
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    window.addEventListener("load", refresh);
+
     try {
       const saved = localStorage.getItem("iu:persona") as PersonaId | null;
       if (saved) setPersonaState(saved);
@@ -58,6 +62,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
     return () => {
       gsap.ticker.remove(raf);
+      window.removeEventListener("load", refresh);
       lenis.destroy();
       app.lenis = null;
     };

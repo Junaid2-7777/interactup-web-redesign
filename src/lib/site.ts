@@ -509,7 +509,7 @@ export const PARTNER_FORMATS = [
 export const MILESTONES = [
   { tag: "Flagship event", title: "National Inter-College Impromptu Debate Championship", body: "1,200+ delegates from 35 campuses in spontaneous clash rounds, adjudicated by debate masters and corporate alumni.", figure: "1,200+" },
   { tag: "Community outreach", title: "Tier-2 & Tier-3 Equal Expression Fellowship", body: "100% free speech coaching and English-fluency cohorts for 850+ students from small-town colleges.", figure: "850+" },
-  { tag: "Executive mentorship", title: "Corporate Leaders Fireside & Casing Conclave", body: "Industry directors and consulting alumni delivering casing masterclasses and boardroom communication simulations.", figure: "35" },
+  { tag: "Executive mentorship", title: "Corporate Leaders Fireside & Casing Conclave", body: "Industry directors and consulting alumni delivering casing masterclasses and boardroom communication simulations.", figure: "Board-level" },
 ];
 
 /* ───────── Booth ───────── */

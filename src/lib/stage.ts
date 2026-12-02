@@ -61,3 +61,7 @@ export function setStage(next: Partial<StageTarget>) {
 export function burst(amount = 1) {
   stageLive.burst = Math.max(stageLive.burst, amount);
 }
+
+if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
+  (window as unknown as Record<string, unknown>).__stage = { stageTarget, stageLive, setStage };
+}

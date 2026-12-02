@@ -101,10 +101,10 @@ export default function Preloader() {
 
       <div className="wrap">
         <div className="flex items-baseline gap-[0.25em] display t-h2">
-          <div className="overflow-hidden pb-[0.08em]">
+          <div className="overflow-hidden pb-[0.08em] pt-[0.1em]">
             <span data-in data-out className="block text-mute-2">Learn to</span>
           </div>
-          <div className="overflow-hidden pb-[0.08em]">
+          <div className="overflow-hidden pb-[0.08em] pt-[0.1em]">
             <span data-out className="block">
               <span ref={word} className="block text-signal">Speak</span>
             </span>
@@ -118,7 +118,7 @@ export default function Preloader() {
             <span data-in data-out className="label block text-mute">Tuning the room</span>
           </div>
           <div className="overflow-hidden">
-            <span ref={num} data-in data-out className="display block text-[clamp(4rem,14vw,12rem)] tabular-nums leading-[0.8]">
+            <span ref={num} data-in data-out className="display block text-[clamp(4rem,14vw,12rem)] tabular-nums leading-[0.95]">
               000
             </span>
           </div>

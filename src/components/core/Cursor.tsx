@@ -43,8 +43,21 @@ export default function Cursor() {
       }
     };
 
+    let px = -1;
+    let py = -1;
+    const probe = (t: HTMLElement | null) => {
+      const labelled = t?.closest<HTMLElement>("[data-cursor]");
+      if (labelled) set("label", labelled.dataset.cursor);
+      else if (t?.closest("a, button, [role='button'], input, label, select")) set("link");
+      else set("");
+    };
+    const onScroll = () => {
+      if (px >= 0) probe(document.elementFromPoint(px, py) as HTMLElement | null);
+    };
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
+      px = e.clientX;
+      py = e.clientY;
       if (!shown) {
         shown = true;
         gsap.set([d, r], { x: e.clientX, y: e.clientY });
@@ -54,11 +67,7 @@ export default function Cursor() {
       yd(e.clientY);
       xr(e.clientX);
       yr(e.clientY);
-      const t = e.target as HTMLElement | null;
-      const labelled = t?.closest<HTMLElement>("[data-cursor]");
-      if (labelled) set("label", labelled.dataset.cursor);
-      else if (t?.closest("a, button, [role='button'], input, label, select")) set("link");
-      else set("");
+      probe(e.target as HTMLElement | null);
     };
     const down = () => gsap.to(r, { scale: 0.82, duration: 0.2 });
     const upH = () => gsap.to(r, { scale: 1, duration: 0.5, ease: "elastic.out(1,0.5)" });
@@ -68,11 +77,13 @@ export default function Cursor() {
     };
 
     window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointerdown", down);
     window.addEventListener("pointerup", upH);
     document.documentElement.addEventListener("mouseleave", leave);
     return () => {
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", down);
       window.removeEventListener("pointerup", upH);
       document.documentElement.removeEventListener("mouseleave", leave);
