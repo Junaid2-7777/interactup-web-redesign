@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import clsx from "clsx";
-import { gsap } from "@/lib/app";
+import { app, gsap } from "@/lib/app";
 import { burst, setStage } from "@/lib/stage";
 import { FILLERS, LINKS, TOPICS } from "@/lib/site";
 import { ensureVoiceTicker, startMic, stopMic, voice } from "@/lib/voice";
@@ -24,6 +24,7 @@ interface Result {
   transcript: string;
   heard: boolean;
   seconds: number;
+  noMic: boolean;
 }
 
 /* Minimal typing for the Web Speech API (Chrome / Edge / Safari). */
@@ -157,6 +158,11 @@ export default function BoothPage() {
     scramble(TOPICS[topicIdx]);
   }, [topicIdx, scramble]);
 
+  // every phase is a fresh "screen" — bring it back to the top
+  useEffect(() => {
+    if (phase !== "idle") app.lenis?.scrollTo(0, { duration: 0.8 });
+  }, [phase]);
+
   const shuffle = () => {
     setTopicIdx((i) => {
       let n = i;
@@ -201,8 +207,9 @@ export default function BoothPage() {
     const flow = gsap.utils.clamp(15, 100, (talk / 0.78) * 100 - r.pauses * 4);
     const pace = gsap.utils.clamp(40, 100, 100 - Math.max(0, Math.abs(wpm - 140) - 25) * 1.2);
     const clean = gsap.utils.clamp(30, 100, 100 - fillerList.length * 9);
-    const score = Math.round(heard ? flow * 0.4 + pace * 0.3 + clean * 0.3 : flow);
-    setResult({ score, words, wpm, fillers: fillerList.length, fillerList, talk, pauses: r.pauses, longest: r.longest / 1000, transcript, heard, seconds });
+    // without a transcript we only know flow, so never award a perfect score on it alone
+    const score = Math.round(heard ? flow * 0.4 + pace * 0.3 + clean * 0.3 : flow * 0.8);
+    setResult({ score, words, wpm, fillers: fillerList.length, fillerList, talk, pauses: r.pauses, longest: r.longest / 1000, transcript, heard, seconds, noMic: !voice.active });
     setPhase("done");
     stopMic();
     burst(1);
@@ -351,7 +358,12 @@ export default function BoothPage() {
                 <div className="mt-4 max-w-2xl rounded-2xl border border-line bg-ink/60 p-5 backdrop-blur-md">
                   <p className="label mb-2 text-mute">Live transcript</p>
                   <p className="t-body min-h-[3em] text-bone/85">
-                    {text || (micOk && srSupported ? "Listening… start talking on your topic." : "Captions aren't available in this browser. We're still measuring your talk time and pauses.")}
+                    {text ||
+                      (!micOk
+                        ? "Your mic is blocked, so we can't hear you. Treat this as a timed practice run, out loud."
+                        : srSupported
+                          ? "Listening… start talking on your topic."
+                          : "Captions aren't available in this browser. We're still measuring your talk time and pauses.")}
                   </p>
                 </div>
                 <button type="button" onClick={finish} className="btn btn-ghost mt-6">Finish early</button>
@@ -359,7 +371,23 @@ export default function BoothPage() {
             )}
 
             {/* ───── results ───── */}
-            {phase === "done" && result && (
+            {phase === "done" && result?.noMic && (
+              <div key="nomic">
+                <Eyebrow className="mb-6 text-signal">Practice run complete</Eyebrow>
+                <h2 className="display t-h1">
+                  {Math.round(result.seconds)} seconds, <span className="serif text-signal">done.</span>
+                </h2>
+                <p className="t-lead mt-6 max-w-lg text-bone/80">
+                  You showed up, and that&apos;s the hard part. Allow microphone access in your browser to get the full scorecard: pace, filler words, talk time and a fluency score.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-2.5">
+                  <Btn onClick={again} variant="signal" cursor="Again">Try another topic</Btn>
+                  <Btn href={LINKS.whatsappCommunity} variant="ghost">Join a live battle</Btn>
+                </div>
+              </div>
+            )}
+
+            {phase === "done" && result && !result.noMic && (
               <div key="done">
                 <Eyebrow className="mb-6 text-signal">Speech complete</Eyebrow>
                 <div className="flex flex-wrap items-end gap-x-8 gap-y-2">

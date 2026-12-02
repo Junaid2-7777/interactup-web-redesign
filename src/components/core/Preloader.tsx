@@ -34,15 +34,15 @@ export default function Preloader() {
       if (!word.current) return;
       gsap.fromTo(word.current, { yPercent: 0 }, {
         yPercent: -110,
-        duration: 0.35,
+        duration: 0.28,
         ease: "quart",
         onComplete: () => {
           if (!word.current) return;
           word.current.textContent = WORDS[wi];
-          gsap.fromTo(word.current, { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "expo" });
+          gsap.fromTo(word.current, { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "expo" });
         },
       });
-    }, 620);
+    }, 950);
 
     const finish = () => {
       if (done) return;
