@@ -36,7 +36,7 @@ export default function Voices() {
 
   const v = VOICES[i];
   return (
-    <section ref={root} className="sheet py-[14vh]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section id="voices" ref={root} className="sheet py-[14vh]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="wrap">
         <Eyebrow n="09" className="mb-10 opacity-70">In their words</Eyebrow>
         <div className="grid gap-10 lg:grid-cols-12">

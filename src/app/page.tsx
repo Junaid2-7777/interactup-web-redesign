@@ -10,6 +10,7 @@ import PartnersTeaser from "@/components/home/PartnersTeaser";
 import Voices from "@/components/home/Voices";
 import Archive from "@/components/home/Archive";
 import TeamTeaser from "@/components/home/TeamTeaser";
+import ChapterRail from "@/components/home/ChapterRail";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       <Voices />
       <Archive />
       <TeamTeaser />
+      <ChapterRail />
     </>
   );
 }

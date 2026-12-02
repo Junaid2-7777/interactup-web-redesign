@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import clsx from "clsx";
-import { app, gsap, onReveal, registerGsap, scrollTo } from "@/lib/app";
+import { app, gsap, isTouch, onReveal, registerGsap, scrollTo } from "@/lib/app";
 import { burst } from "@/lib/stage";
 import { PERSONAS } from "@/lib/site";
 import { ensureVoiceTicker, onVoiceChange, startMic, stopMic, voice } from "@/lib/voice";
@@ -95,6 +95,35 @@ export default function Hero() {
     };
   }, []);
 
+  // kinetic headline: the grotesque letters widen toward the cursor
+  useEffect(() => {
+    const h = head.current;
+    if (!h || isTouch() || app.reduced) return;
+    const letters = Array.from(h.querySelectorAll<HTMLElement>("[data-vf]"));
+    const state = letters.map(() => ({ s: 78, w: 700 }));
+    const apply = letters.map((l, i) => () => {
+      l.style.fontStretch = `${state[i].s.toFixed(1)}%`;
+      l.style.fontWeight = state[i].w.toFixed(0);
+    });
+    const move = (e: PointerEvent) => {
+      letters.forEach((l, i) => {
+        const b = l.getBoundingClientRect();
+        const dx = (e.clientX - (b.left + b.width / 2)) / (window.innerWidth * 0.22);
+        const dy = (e.clientY - (b.top + b.height / 2)) / (window.innerHeight * 0.45);
+        const k = Math.max(0, 1 - Math.hypot(dx, dy));
+        gsap.to(state[i], { s: 78 + k * 22, w: 700 + k * 100, duration: 0.6, ease: "power3.out", onUpdate: apply[i], overwrite: true });
+      });
+    };
+    const leave = () => letters.forEach((_, i) => gsap.to(state[i], { s: 78, w: 700, duration: 1.1, ease: "expo.out", onUpdate: apply[i], overwrite: true }));
+    const sec = root.current!;
+    sec.addEventListener("pointermove", move);
+    sec.addEventListener("pointerleave", leave);
+    return () => {
+      sec.removeEventListener("pointermove", move);
+      sec.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
   // persona swap
   const first = useRef(true);
   useEffect(() => {
@@ -109,7 +138,7 @@ export default function Hero() {
   }, [persona]);
 
   return (
-    <section ref={root} className="relative flex min-h-[100svh] flex-col justify-end overflow-clip pb-8 pt-[calc(var(--nav-h)+1rem)]">
+    <section id="top" ref={root} className="relative flex min-h-[100svh] flex-col justify-end overflow-clip pb-8 pt-[calc(var(--nav-h)+1rem)]">
       <div className="wrap">
         <div data-in data-out data-hide className="mb-[2vh] flex items-center gap-3" style={{ visibility: "hidden" }}>
           <span className="relative flex h-2 w-2">
@@ -122,7 +151,7 @@ export default function Hero() {
         <h1 ref={head} data-hide className="display t-mega -ml-[0.04em] will-change-transform" style={{ visibility: "hidden" }} aria-label="Speak up.">
           <span className="block overflow-hidden pb-[0.06em] pt-[0.04em]" aria-hidden>
             {"Speak".split("").map((c, i) => (
-              <span key={i} data-ch className="inline-block origin-bottom-left will-change-transform">{c}</span>
+              <span key={i} data-ch data-vf className="inline-block origin-bottom-left will-change-transform">{c}</span>
             ))}
           </span>
           <span className="-mt-[0.1em] block overflow-hidden pb-[0.14em] pl-[0.02em] text-signal" aria-hidden>

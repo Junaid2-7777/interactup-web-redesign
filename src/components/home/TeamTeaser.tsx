@@ -23,7 +23,7 @@ export default function TeamTeaser() {
   const root = useRef<HTMLElement>(null);
   useStageOff(root);
   return (
-    <section ref={root} className="sheet overflow-hidden py-[14vh]">
+    <section id="committee" ref={root} className="sheet overflow-hidden py-[14vh]">
       <div className="wrap grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
           <Eyebrow n="11" className="mb-8 opacity-70">National Core Committee · 2026–27</Eyebrow>

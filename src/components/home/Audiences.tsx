@@ -18,7 +18,7 @@ export default function Audiences() {
   useStageOff(root);
 
   return (
-    <section ref={root} className="sheet py-[14vh]">
+    <section id="for-you" ref={root} className="sheet py-[14vh]">
       <div className="wrap">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
