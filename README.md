@@ -54,6 +54,7 @@ Regenerate the 3D assets (optional, needs Blender 4.2+):
 
 ```bash
 blender --background --python tools/blender/build_points.py -- public/points
+python tools/blender/build_fonts.py .next/static/media tools/blender/fonts   # after pnpm build; needs fonttools + brotli
 blender --background --python tools/blender/render_og.py -- public/og.png
 ```
 
@@ -81,6 +82,7 @@ public/points/          baked point clouds
 
 - All facts, figures, programme descriptions, testimonials and application links are carried over from the live InteractUp site. Team and event photography is InteractUp's own, copied from the live site into `public/photos/` (WebP).
 - The photographs on the programme cards (`public/photos/programs/`) are placeholders from [Unsplash](https://unsplash.com/license), to be replaced with InteractUp's own.
+- `tools/blender/fonts/` holds static cuts of Bricolage Grotesque and Geist (both SIL Open Font License 1.1), used only to render the share image.
 - India map geometry: [`@svg-maps/india`](https://github.com/VictorCazanave/svg-maps) (CC BY 4.0).
 - Built with Next.js, React, three.js, GSAP, Lenis and Tailwind CSS, each under its own licence.
 - Design references studied: Lando Norris (OFF+BRAND), Igloo Inc (abeto), Lusion, Active Theory, Obys, Locomotive, Unseen Studio, Cuberto, basement.studio, Dogstudio, Noomo, Resn.

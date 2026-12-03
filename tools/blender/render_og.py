@@ -10,7 +10,8 @@ import math
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = os.path.abspath(argv[0] if argv else "public/og.png")
-FONTS = "C:/Windows/Fonts/"
+# Static cuts of the site's own typefaces; see build_fonts.py.
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts") + os.sep
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -84,7 +85,6 @@ def flat(name, color):
 
 
 bone_m = flat("bone", BONE)
-signal_m = flat("signal", SIGNAL)
 mute_m = flat("mute", srgb("#8d8a83"))
 
 # ── microphone
@@ -152,11 +152,13 @@ def text(body, font, size, loc, material, spacing=1.0, shear=0.0):
     return o
 
 
-text("SPEAK", "impact.ttf", 2.25, (-5.05, 0, 0.2), bone_m, spacing=0.94)
-text("Up.", "georgiaz.ttf", 2.45, (-4.95, 0, -1.62), signal_m, spacing=0.95)
-text("INTERACTUP", "consolab.ttf", 0.2, (-5.0, 0, 2.38), bone_m, spacing=1.35)
-text("A REGISTERED NATIONAL YOUTH NGO", "consola.ttf", 0.2, (-3.05, 0, 2.38), mute_m, spacing=1.2)
-text("WHERE NERVOUS TALKERS BECOME NATIONAL LEADERS", "consola.ttf", 0.2, (-5.0, 0, -2.6), mute_m, spacing=1.2)
+# Same voice as the site: Bricolage Grotesque in sentence case, one colour,
+# Geist for the small lines. No accent word.
+text("Speak", "Bricolage-Bold.ttf", 2.05, (-5.04, 0, 0.42), bone_m, spacing=0.965)
+text("up.", "Bricolage-Bold.ttf", 2.05, (-5.04, 0, -1.4), bone_m, spacing=0.965)
+text("InteractUp", "Bricolage-Bold.ttf", 0.27, (-5.0, 0, 2.36), bone_m, spacing=0.98)
+text("A registered national youth NGO", "Geist-Medium.ttf", 0.215, (-3.2, 0, 2.365), mute_m)
+text("Where nervous talkers become national leaders.", "Geist-Medium.ttf", 0.215, (-5.0, 0, -2.6), mute_m)
 
 # ── lights
 def area(loc, rot, color, power, size):
