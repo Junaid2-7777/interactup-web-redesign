@@ -4,7 +4,6 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "www.interactup.in", pathname: "/assets/**" }],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400,
   },

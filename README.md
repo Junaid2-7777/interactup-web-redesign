@@ -36,7 +36,7 @@ A persona switch (Student · College · Company · Community) lives in the hero,
 ## Engineering notes
 
 - **Next.js 16 (App Router, Cache Components).** Every route is statically prerendered. three.js is code-split and loaded after first paint.
-- **Performance.** Capped device-pixel-ratio, adaptive particle counts, no post-processing passes, and rendering is skipped entirely while a light section covers the canvas or the tab is hidden. Remote photography goes through `next/image` (AVIF/WebP, lazy).
+- **Performance.** Capped device-pixel-ratio, adaptive particle counts, no post-processing passes, and rendering is skipped entirely while a light section covers the canvas or the tab is hidden. Photography goes through `next/image` (AVIF/WebP, lazy).
 - **Accessibility.** Semantic landmarks, skip link, visible focus, ARIA on tabs, radios and menus. `prefers-reduced-motion` disables smooth scroll and reveal choreography, and the site is fully usable without WebGL or a microphone.
 - **No backend, no tracking.** Forms hand off to WhatsApp and Google Forms exactly as InteractUp runs them today.
 
@@ -77,7 +77,7 @@ public/points/          baked point clouds
 
 ## Content & credits
 
-- All facts, figures, programme descriptions, testimonials and application links are carried over from the live InteractUp site. Team and event photography is served from InteractUp's own assets.
+- All facts, figures, programme descriptions, testimonials and application links are carried over from the live InteractUp site. Team and event photography is InteractUp's own, copied from the live site into `public/photos/` (WebP).
 - India map geometry: [`@svg-maps/india`](https://github.com/VictorCazanave/svg-maps) (CC BY 4.0).
 - Built with Next.js, React, three.js, GSAP, Lenis and Tailwind CSS, each under its own licence.
 - Design references studied: Lando Norris (OFF+BRAND), Igloo Inc (abeto), Lusion, Active Theory, Obys, Locomotive, Unseen Studio, Cuberto, basement.studio, Dogstudio, Noomo, Resn.

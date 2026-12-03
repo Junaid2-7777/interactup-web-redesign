@@ -344,38 +344,38 @@ export const VOICES = [
   },
 ];
 
-const G = "https://www.interactup.in/assets/gallery/";
+const G = "/photos/gallery/";
 export type ArchiveKind = "Leader talks" | "Debates & battles" | "Workshops & meetups";
 
 export const ARCHIVE: { title: string; kind: ArchiveKind; blurb: string; img: string }[] = [
-  { title: "Leader Talk · VP, Bain & Company", kind: "Leader talks", blurb: "Case interview frameworks and operations mastery from a top-tier consulting leader.", img: G + "bain_talk.png" },
-  { title: "Leader Talk · VP, Paytm", kind: "Leader talks", blurb: "Scaling customer products and starting up as an early-stage Gen-Z builder.", img: G + "paytm_talk.png" },
-  { title: "Leader Talk · HR Lead, Volvo India", kind: "Leader talks", blurb: "Recruitment psychology, resume reviews and corporate communication.", img: G + "volvo_talk.png" },
-  { title: "The Orator's Arena Tournament", kind: "Debates & battles", blurb: "Public speaking battles with dynamic topics and peer-evaluated scoring.", img: G + "orators_arena.png" },
-  { title: "Turncoat Debate Challenge", kind: "Debates & battles", blurb: "Argue both sides. Build mental agility in three days.", img: G + "turncoat.png" },
-  { title: "Intense Speaking Battle", kind: "Debates & battles", blurb: "A high-energy impromptu tournament built to dissolve speaking anxiety.", img: G + "speaking_battle_intense.png" },
-  { title: "Inspire Talk · Agam Agarwal", kind: "Leader talks", blurb: "A tech lead on scaling operations and software mastermind frameworks.", img: G + "inspire_agam.png" },
-  { title: "Inspire Talk · Rajeev Tiwari", kind: "Leader talks", blurb: "VP-level insight on leading teams and driving execution.", img: G + "inspire_rajeev.png" },
-  { title: "Leader Talk · Darpan Vashishtha", kind: "Leader talks", blurb: "Career blueprints, beating imposter syndrome and structured personal branding.", img: G + "darpan_talk.png" },
-  { title: "Leader Talk · CA & CFA", kind: "Leader talks", blurb: "A masterclass for CA and CFA aspirants on corporate casework.", img: G + "cfa_talk.png" },
-  { title: "StartUp to ScaleUp · Satya Mehta", kind: "Workshops & meetups", blurb: "Founding checklists, MVPs and pitch frameworks for early builders.", img: G + "startup_scaleup.png" },
-  { title: "Professional Meetup · Bengaluru", kind: "Workshops & meetups", blurb: "An offline mixer bringing CA, MBA and tech builders together.", img: G + "meetup_bangalore.png" },
-  { title: "Hustle & Market Masterclass", kind: "Workshops & meetups", blurb: "Marketing strategy, brand cases and collaborative startup ideation.", img: G + "hustle_market.png" },
-  { title: "CV Review & Mock Interviews", kind: "Workshops & meetups", blurb: "One-on-one resume feedback and interview drills.", img: G + "cv_review.png" },
-  { title: "Weekly Speaking Battle", kind: "Debates & battles", blurb: "Weekend showcases under Mrs. Shweta Shukla's coaching.", img: G + "speaking_battle.png" },
+  { title: "Leader Talk · VP, Bain & Company", kind: "Leader talks", blurb: "Case interview frameworks and operations mastery from a top-tier consulting leader.", img: G + "bain_talk.webp" },
+  { title: "Leader Talk · VP, Paytm", kind: "Leader talks", blurb: "Scaling customer products and starting up as an early-stage Gen-Z builder.", img: G + "paytm_talk.webp" },
+  { title: "Leader Talk · HR Lead, Volvo India", kind: "Leader talks", blurb: "Recruitment psychology, resume reviews and corporate communication.", img: G + "volvo_talk.webp" },
+  { title: "The Orator's Arena Tournament", kind: "Debates & battles", blurb: "Public speaking battles with dynamic topics and peer-evaluated scoring.", img: G + "orators_arena.webp" },
+  { title: "Turncoat Debate Challenge", kind: "Debates & battles", blurb: "Argue both sides. Build mental agility in three days.", img: G + "turncoat.webp" },
+  { title: "Intense Speaking Battle", kind: "Debates & battles", blurb: "A high-energy impromptu tournament built to dissolve speaking anxiety.", img: G + "speaking_battle_intense.webp" },
+  { title: "Inspire Talk · Agam Agarwal", kind: "Leader talks", blurb: "A tech lead on scaling operations and software mastermind frameworks.", img: G + "inspire_agam.webp" },
+  { title: "Inspire Talk · Rajeev Tiwari", kind: "Leader talks", blurb: "VP-level insight on leading teams and driving execution.", img: G + "inspire_rajeev.webp" },
+  { title: "Leader Talk · Darpan Vashishtha", kind: "Leader talks", blurb: "Career blueprints, beating imposter syndrome and structured personal branding.", img: G + "darpan_talk.webp" },
+  { title: "Leader Talk · CA & CFA", kind: "Leader talks", blurb: "A masterclass for CA and CFA aspirants on corporate casework.", img: G + "cfa_talk.webp" },
+  { title: "StartUp to ScaleUp · Satya Mehta", kind: "Workshops & meetups", blurb: "Founding checklists, MVPs and pitch frameworks for early builders.", img: G + "startup_scaleup.webp" },
+  { title: "Professional Meetup · Bengaluru", kind: "Workshops & meetups", blurb: "An offline mixer bringing CA, MBA and tech builders together.", img: G + "meetup_bangalore.webp" },
+  { title: "Hustle & Market Masterclass", kind: "Workshops & meetups", blurb: "Marketing strategy, brand cases and collaborative startup ideation.", img: G + "hustle_market.webp" },
+  { title: "CV Review & Mock Interviews", kind: "Workshops & meetups", blurb: "One-on-one resume feedback and interview drills.", img: G + "cv_review.webp" },
+  { title: "Weekly Speaking Battle", kind: "Debates & battles", blurb: "Weekend showcases under Mrs. Shweta Shukla's coaching.", img: G + "speaking_battle.webp" },
 ];
 
-const C = "https://www.interactup.in/assets/images/committee/";
+const C = "/photos/committee/";
 export const COMMITTEE: { name: string; role: string; traits: string; img?: string }[] = [
-  { name: "Megha", role: "President", traits: "Energetic · People-oriented · Cultivated mind", img: C + "megha.png" },
-  { name: "Farahan", role: "Core Member", traits: "Curious initiator · Vocal visionary", img: C + "farahan.png" },
-  { name: "Nishita", role: "Core Member", traits: "Driven dreamer · Articulate organizer", img: C + "nishita.png" },
-  { name: "Indhuja", role: "Core Member", traits: "Dynamic explorer · Tech catalyst", img: C + "indhuja.png" },
-  { name: "Deven", role: "Core Member", traits: "Resourceful strategist · Inspiring collaborator", img: C + "deven.png" },
-  { name: "Sai", role: "Core Member", traits: "Meticulous planner · Operational anchor", img: C + "sai.png" },
-  { name: "Ananya", role: "Core Member", traits: "Eloquent communicator · Community builder", img: C + "ananya.png" },
-  { name: "Somyaditya", role: "Core Member", traits: "Proactive networker · Growth catalyst", img: C + "somyaditya.png" },
-  { name: "Vedika", role: "Core Member", traits: "Empathetic mentor · Creative thinker", img: C + "vedika.png" },
+  { name: "Megha", role: "President", traits: "Energetic · People-oriented · Cultivated mind", img: C + "megha.webp" },
+  { name: "Farahan", role: "Core Member", traits: "Curious initiator · Vocal visionary", img: C + "farahan.webp" },
+  { name: "Nishita", role: "Core Member", traits: "Driven dreamer · Articulate organizer", img: C + "nishita.webp" },
+  { name: "Indhuja", role: "Core Member", traits: "Dynamic explorer · Tech catalyst", img: C + "indhuja.webp" },
+  { name: "Deven", role: "Core Member", traits: "Resourceful strategist · Inspiring collaborator", img: C + "deven.webp" },
+  { name: "Sai", role: "Core Member", traits: "Meticulous planner · Operational anchor", img: C + "sai.webp" },
+  { name: "Ananya", role: "Core Member", traits: "Eloquent communicator · Community builder", img: C + "ananya.webp" },
+  { name: "Somyaditya", role: "Core Member", traits: "Proactive networker · Growth catalyst", img: C + "somyaditya.webp" },
+  { name: "Vedika", role: "Core Member", traits: "Empathetic mentor · Creative thinker", img: C + "vedika.webp" },
   { name: "Ankur", role: "Core Member", traits: "Dedicated student leader · Empowering peers" },
 ];
 

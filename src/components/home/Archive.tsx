@@ -9,7 +9,7 @@ import { Eyebrow, Reveal, useStage } from "@/components/ui";
 
 const KINDS: ("All" | ArchiveKind)[] = ["All", "Leader talks", "Debates & battles", "Workshops & meetups"];
 
-/** Photo with a graceful typographic fallback if the remote asset is unavailable. */
+/** Photo with a graceful typographic fallback if the asset fails to load. */
 export function Photo({ src, alt, sizes, className }: { src: string; alt: string; sizes: string; className?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
