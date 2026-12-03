@@ -47,7 +47,7 @@ export default function Footer() {
       <section className="wrap flex min-h-[100svh] flex-col justify-end pb-16 pt-40">
         <Eyebrow className="mb-8 text-mute">Your turn</Eyebrow>
         <Reveal as="h2" className="display t-h1 max-w-[12ch]">
-          You don&apos;t have to be great to <span className="serif text-signal">start.</span>
+          You don&apos;t have to be great to start.
         </Reveal>
         <div className="mt-10 grid gap-10 md:grid-cols-12 md:items-end">
           <Reveal as="p" className="t-lead max-w-xl text-bone/80 md:col-span-6" delay={0.1}>

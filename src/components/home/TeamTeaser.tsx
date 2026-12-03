@@ -11,7 +11,7 @@ export function Avatar({ name, img, className }: { name: string; img?: string; c
       {img ? (
         <Photo src={img} alt={name} sizes="(max-width: 768px) 45vw, 22vw" className="grayscale transition-[filter,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:grayscale-0" />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-violet to-signal">
+        <div className="flex h-full w-full items-center justify-center bg-sand">
           <span className="display text-6xl text-ink">{name[0]}</span>
         </div>
       )}
@@ -28,7 +28,7 @@ export default function TeamTeaser() {
         <div className="md:col-span-8">
           <Eyebrow n="11" className="mb-8 opacity-70">National Core Committee · 2026–27</Eyebrow>
           <Reveal as="h2" className="display t-h2">
-            Run a national NGO <span className="serif text-signal">before</span> you graduate.
+            Run a national NGO before you graduate.
           </Reveal>
         </div>
         <Fade className="md:col-span-4 md:justify-self-end" delay={0.1}>
@@ -39,7 +39,7 @@ export default function TeamTeaser() {
       <Marquee speed={46} className="mt-14">
         {COMMITTEE.map((m) => (
           <figure key={m.name} className="group mx-2 w-[62vw] shrink-0 sm:w-[19rem]">
-            <Avatar name={m.name} img={m.img} className="aspect-[4/5] rounded-[1.5rem]" />
+            <Avatar name={m.name} img={m.img} className="aspect-[4/5] rounded-card" />
             <figcaption className="mt-3 flex items-baseline justify-between">
               <span className="display-soft text-xl">{m.name}</span>
               <span className="label opacity-55">{m.role}</span>

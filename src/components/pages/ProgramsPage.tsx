@@ -65,7 +65,7 @@ export default function ProgramsPage() {
     <>
       <PageHero
         eyebrow="Programmes"
-        title={<>Seventeen ways to <span className="serif text-signal">begin.</span></>}
+        title={<>Seventeen ways to begin.</>}
         lead="Competitions, leadership tenures, founder circles and wellness rooms, sorted into four tracks. Open any one to see how it works and how to get in."
         stage={{ shape: "bubbles", x: 0.5, y: -0.02, scale: 1.45, spin: 0.14, warm: 0.5, opacity: 1 }}
         facts={[
@@ -124,7 +124,7 @@ export default function ProgramsPage() {
         <div className="wrap">
           <Eyebrow n="03" className="mb-8 text-mute">Open right now</Eyebrow>
           <Reveal as="h2" className="display t-h2 max-w-[14ch]">
-            Don&apos;t just watch. <span className="serif text-signal">Jump in.</span>
+            Don&apos;t just watch. Jump in.
           </Reveal>
           <div className="mt-12">
             <Rule />

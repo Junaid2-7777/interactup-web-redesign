@@ -19,7 +19,7 @@ export default function PartnersTeaser() {
         <div className="lg:ml-auto lg:w-[54%]">
           <Eyebrow n="08" className="mb-8 text-mute">For companies & brands</Eyebrow>
           <Reveal as="h2" className="display t-h2">
-            Be in the room where the next leaders <span className="serif text-signal">practise.</span>
+            Be in the room where the next leaders practise.
           </Reveal>
           <Reveal as="p" className="t-lead mt-8 max-w-lg text-bone/75" delay={0.1}>
             5,000+ ambitious students across 45+ campuses, plus an International Youth Summit every December. Bring a brief, a leader or a cause. We&apos;ll build the format around it.
@@ -52,7 +52,7 @@ export default function PartnersTeaser() {
           {FROM.map((f) => (
             <span key={f} className="display flex items-center text-[clamp(2.2rem,5vw,4.6rem)]">
               <span className="px-8">{f}</span>
-              <span className="serif text-signal">✳</span>
+              <span className="font-normal opacity-30">/</span>
             </span>
           ))}
         </Marquee>

@@ -33,7 +33,7 @@ export default function ImmersionPage() {
     <>
       <PageHero
         eyebrow="University Immersion Program · New Delhi"
-        title={<>Where academic theory meets <span className="serif text-signal">real-world</span> execution.</>}
+        title={<>Where academic theory meets real-world execution.</>}
         lead="InteractUp partners with universities and colleges to deliver customisable, multi-day immersions in New Delhi: live market challenges, strategic mind games and structured behavioural observation."
         stage={{ shape: "podium", x: 0.56, y: -0.02, scale: 1.5, spin: 0.16, rotX: 0.08, warm: 0.62, opacity: 1 }}
         facts={IMMERSION.facts}
@@ -49,7 +49,7 @@ export default function ImmersionPage() {
             <div className="md:col-span-8">
               <Eyebrow n="01" className="mb-8 opacity-70">Pedagogical architecture</Eyebrow>
               <Reveal as="h2" className="display t-h2">
-                Designed for Deans, IQAC & <span className="serif text-signal">placement cells.</span>
+                Designed for Deans, IQAC & placement cells.
               </Reveal>
             </div>
             <Reveal as="p" className="t-body max-w-sm text-ink/70 md:col-span-4" delay={0.1}>
@@ -59,7 +59,7 @@ export default function ImmersionPage() {
 
           <Fade as="ol" stagger={0.1} className="mt-14 grid gap-3 md:grid-cols-4">
             {IMMERSION.cycle.map((c, i) => (
-              <li key={c.n} className={clsx("group relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-[1.75rem] p-7 transition-colors duration-500", i === 0 ? "bg-ink text-bone" : "bg-paper shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)] hover:bg-ink hover:text-bone")}>
+              <li key={c.n} className={clsx("group relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-card p-7 transition-colors duration-500", i === 0 ? "bg-ink text-bone" : "bg-paper shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)] hover:bg-ink hover:text-bone")}>
                 <span className="display text-6xl text-signal">{c.n}</span>
                 <div>
                   <h3 className="display-soft t-h4">{c.title}</h3>
@@ -76,7 +76,7 @@ export default function ImmersionPage() {
             {IMMERSION.competencies.map((c) => (
               <span key={c} className="display-soft flex items-center text-[clamp(1.4rem,2.6vw,2.4rem)]">
                 <span className="px-6">{c}</span>
-                <span className="serif text-signal">✳</span>
+                <span className="font-normal opacity-30">/</span>
               </span>
             ))}
           </Marquee>
@@ -112,7 +112,7 @@ export default function ImmersionPage() {
           <div className="lg:w-[56%]">
             <Eyebrow n="03" className="mb-8 text-mute">Flagship field simulation</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              The Real Delhi <span className="serif text-signal">Market</span> Challenge.
+              The Real Delhi Market Challenge.
             </Reveal>
             <Reveal as="p" className="t-lead mt-8 max-w-lg text-bone/75" delay={0.1}>
               Teams receive a seed amount and are challenged to multiply it through real tasks in a live market: unit economics, customer discovery, technical problem-solving and negotiation with people who owe them nothing.
@@ -136,7 +136,7 @@ export default function ImmersionPage() {
             <div className="md:col-span-7">
               <Eyebrow n="04" className="mb-8 opacity-70">Strategic & technical competitions</Eyebrow>
               <Reveal as="h2" className="display t-h2">
-                Ten curated <span className="serif text-signal">mind games.</span>
+                Ten curated mind games.
               </Reveal>
             </div>
             <div className="flex flex-wrap gap-2 md:col-span-5 md:justify-end" role="tablist" aria-label="Filter mind games">
@@ -180,7 +180,7 @@ export default function ImmersionPage() {
               ))}
             </ul>
             <div className="lg:col-span-6 lg:pl-6">
-              <div key={game} className="sticky top-[calc(var(--nav-h)+1rem)] flex min-h-[24rem] animate-[rise_0.7s_var(--ease-out-expo)] flex-col justify-between rounded-[2rem] bg-ink p-8 text-bone">
+              <div key={game} className="sticky top-[calc(var(--nav-h)+1rem)] flex min-h-[24rem] animate-[rise_0.7s_var(--ease-out-expo)] flex-col justify-between rounded-card bg-ink p-8 text-bone">
                 <div className="flex items-center justify-between">
                   <span className="label rounded-full px-3 py-1.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]">{active.cat}</span>
                   <span className="display text-6xl text-signal">{String(game + 1).padStart(2, "0")}</span>
@@ -212,12 +212,12 @@ export default function ImmersionPage() {
         <div className="wrap">
           <Eyebrow n="05" className="mb-8 text-mute">City & cultural exposure</Eyebrow>
           <Reveal as="h2" className="display t-h2 max-w-[16ch]">
-            Delhi is the <span className="serif text-signal">classroom.</span>
+            Delhi is the classroom.
           </Reveal>
 
           <Fade as="ul" stagger={0.07} className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {IMMERSION.landmarks.map((l, i) => (
-              <li key={l.name} className="group flex min-h-[17rem] flex-col justify-between rounded-[1.5rem] border border-line bg-ink/60 p-6 backdrop-blur-md transition-colors duration-500 hover:border-signal/70">
+              <li key={l.name} className="group flex min-h-[17rem] flex-col justify-between rounded-card border border-line bg-ink-2 p-6 transition-colors duration-500 hover:border-signal/70">
                 <div className="flex items-center justify-between">
                   <span className="label text-mute">{l.tag}</span>
                   <span className="label text-signal">0{i + 1}</span>
@@ -268,7 +268,7 @@ export default function ImmersionPage() {
               { t: "Evenings & celebration", items: ["Live singer & jamming: an invited artist, then a student sing-along.", "Open-stage showcase for expression and cross-team bonding.", "Grand Finale & awards with InteractUp Credit honours."] },
               { t: "Beyond the immersion", items: ["International Youth Summit (December edition): global themes and cross-university collaboration.", "Special Winners' Arena: top performers compete with winners from other InteractUp platforms.", "Subject to respective event eligibility & selection."] },
             ].map((b) => (
-              <Fade key={b.t} className="rounded-[1.75rem] border border-line bg-ink/60 p-7 backdrop-blur-md">
+              <Fade key={b.t} className="rounded-card border border-line bg-ink-2 p-7">
                 <h3 className="display-soft t-h4">{b.t}</h3>
                 <ul className="mt-5 space-y-3">
                   {b.items.map((x) => (
@@ -290,7 +290,7 @@ export default function ImmersionPage() {
           <div className="lg:col-span-6">
             <Eyebrow n="07" className="mb-8 opacity-70">Institutional investment</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              All-inclusive. <span className="serif text-signal">Transparent.</span>
+              All-inclusive. Transparent.
             </Reveal>
             <Reveal as="p" className="t-lead mt-8 max-w-md text-ink/70" delay={0.1}>
               Programmes start from ₹3,000 per student per day. Move the sliders for a starting figure, then ask us for a proposal tailored to your department.

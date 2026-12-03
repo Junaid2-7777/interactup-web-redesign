@@ -34,7 +34,7 @@ export function MicToggle({ className, labelOff = "Let it hear you", labelOn = "
       </span>
       <span>
         <span className="label block">{denied ? "Mic blocked — check permissions" : active ? labelOn : labelOff}</span>
-        <span className="label block text-mute">{active ? "Audio stays on your device" : "The sculpture reacts to your voice"}</span>
+        <span className="label block font-normal text-mute">{active ? "Audio stays on your device" : "The sculpture reacts to your voice"}</span>
       </span>
     </button>
   );
@@ -100,7 +100,7 @@ export default function Hero() {
     const h = head.current;
     if (!h || isTouch() || app.reduced) return;
     const letters = Array.from(h.querySelectorAll<HTMLElement>("[data-vf]"));
-    const state = letters.map(() => ({ s: 78, w: 700 }));
+    const state = letters.map(() => ({ s: 92, w: 700 }));
     const apply = letters.map((l, i) => () => {
       l.style.fontStretch = `${state[i].s.toFixed(1)}%`;
       l.style.fontWeight = state[i].w.toFixed(0);
@@ -111,10 +111,10 @@ export default function Hero() {
         const dx = (e.clientX - (b.left + b.width / 2)) / (window.innerWidth * 0.22);
         const dy = (e.clientY - (b.top + b.height / 2)) / (window.innerHeight * 0.45);
         const k = Math.max(0, 1 - Math.hypot(dx, dy));
-        gsap.to(state[i], { s: 78 + k * 22, w: 700 + k * 100, duration: 0.6, ease: "power3.out", onUpdate: apply[i], overwrite: true });
+        gsap.to(state[i], { s: 92 + k * 8, w: 700 + k * 100, duration: 0.6, ease: "power3.out", onUpdate: apply[i], overwrite: true });
       });
     };
-    const leave = () => letters.forEach((_, i) => gsap.to(state[i], { s: 78, w: 700, duration: 1.1, ease: "expo.out", onUpdate: apply[i], overwrite: true }));
+    const leave = () => letters.forEach((_, i) => gsap.to(state[i], { s: 92, w: 700, duration: 1.1, ease: "expo.out", onUpdate: apply[i], overwrite: true }));
     const sec = root.current!;
     sec.addEventListener("pointermove", move);
     sec.addEventListener("pointerleave", leave);
@@ -141,22 +141,18 @@ export default function Hero() {
     <section id="top" ref={root} className="relative flex min-h-[100svh] flex-col justify-end overflow-clip pb-8 pt-[calc(var(--nav-h)+1rem)]">
       <div className="wrap">
         <div data-in data-out data-hide className="mb-[2vh] flex items-center gap-3" style={{ visibility: "hidden" }}>
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-70" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
-          </span>
-          <span className="label text-bone/80">Registered national youth NGO · 5,000+ voices · 45+ campuses</span>
+          <span className="label text-bone/75">A registered national youth NGO. 5,000+ members across 45+ campuses.</span>
         </div>
 
-        <h1 ref={head} data-hide className="display t-mega -ml-[0.04em] will-change-transform" style={{ visibility: "hidden" }} aria-label="Speak up.">
-          <span className="block overflow-hidden pb-[0.06em] pt-[0.04em]" aria-hidden>
+        <h1 ref={head} data-hide className="display t-mega -ml-[0.045em] [font-stretch:92%] will-change-transform" style={{ visibility: "hidden" }} aria-label="Speak up.">
+          <span className="block overflow-hidden pb-[0.04em] pt-[0.06em]" aria-hidden>
             {"Speak".split("").map((c, i) => (
               <span key={i} data-ch data-vf className="inline-block origin-bottom-left will-change-transform">{c}</span>
             ))}
           </span>
-          <span className="-mt-[0.1em] block overflow-hidden pb-[0.14em] pl-[0.02em] text-signal" aria-hidden>
-            {"Up.".split("").map((c, i) => (
-              <span key={i} data-ch className="serif inline-block origin-bottom-left pr-[0.04em] text-[1.08em] leading-[0.8] will-change-transform">{c}</span>
+          <span className="-mt-[0.04em] block overflow-hidden pb-[0.16em] pt-[0.04em]" aria-hidden>
+            {"up.".split("").map((c, i) => (
+              <span key={i} data-ch data-vf className="inline-block origin-bottom-left will-change-transform">{c}</span>
             ))}
           </span>
         </h1>
@@ -164,7 +160,7 @@ export default function Hero() {
         <div data-out className="mt-[3vh] grid gap-8 border-t border-line pt-6 md:grid-cols-12 md:gap-6">
           <div data-in data-hide className="md:col-span-5" style={{ visibility: "hidden" }}>
             <p className="t-lead max-w-[34ch] text-bone/85">
-              InteractUp is where <span className="serif text-[1.12em] text-bone">nervous talkers</span> become national leaders. Competitions, leadership, entrepreneurship and a community that shows up for you.
+              InteractUp is where nervous talkers become national leaders. Competitions, leadership, entrepreneurship and a community that shows up for you.
             </p>
           </div>
 
@@ -204,7 +200,7 @@ export default function Hero() {
             <span className="relative block h-10 w-px overflow-hidden bg-line">
               <span className="absolute inset-x-0 top-0 h-1/2 animate-[drip_1.8s_var(--ease-in-out-quart)_infinite] bg-signal" />
             </span>
-            <span className="label text-mute transition-colors group-hover:text-bone">Scroll — it starts as a whisper</span>
+            <span className="label text-mute transition-colors group-hover:text-bone">Scroll. It starts as a whisper.</span>
           </button>
           <MicToggle className="hidden sm:flex" />
         </div>

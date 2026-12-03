@@ -24,7 +24,7 @@ export default function Audiences() {
           <div className="md:col-span-8">
             <Eyebrow n="03" className="mb-8 opacity-70">Who it&apos;s for</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              One movement. <span className="serif text-signal">Four</span> ways in.
+              One movement. Four ways in.
             </Reveal>
           </div>
           <Reveal as="p" className="t-body max-w-sm text-ink/70 md:col-span-4" delay={0.1}>
@@ -42,7 +42,7 @@ export default function Audiences() {
                 onFocus={() => setPersona(p.id)}
                 onClick={() => setPersona(p.id)}
                 className={clsx(
-                  "group relative cursor-pointer overflow-hidden rounded-[2rem] p-7 transition-[flex-grow,flex-basis] duration-[900ms] ease-[var(--ease-out-expo)] lg:p-8",
+                  "group relative cursor-pointer overflow-hidden rounded-card p-7 transition-[flex-grow,flex-basis] duration-[900ms] ease-[var(--ease-out-expo)] lg:p-8",
                   TONES[i],
                   i === 3 && "shadow-[inset_0_0_0_1px_rgba(8,8,10,0.14)]",
                   active ? "lg:flex-[3.2_1_0%]" : "lg:flex-[1_1_0%]",

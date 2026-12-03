@@ -30,7 +30,7 @@ export default function Estimator({ compact = false }: { compact?: boolean }) {
   const message = `Hello InteractUp, we'd like a tailored proposal for the University Immersion Program.\n\nCohort: ${students} students\nDuration: ${days} days\nStarting estimate: ${inr(total)}`;
 
   return (
-    <div id="estimate" className="rounded-[2rem] bg-ink p-6 text-bone sm:p-9">
+    <div id="estimate" className="rounded-card bg-ink p-6 text-bone sm:p-9">
       <div className="flex items-center justify-between">
         <span className="label text-mute">Cohort budget estimator</span>
         <span className="label text-mute">From {inr(IMMERSION.rate)} / student / day</span>

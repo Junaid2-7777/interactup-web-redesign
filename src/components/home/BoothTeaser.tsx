@@ -57,13 +57,13 @@ export default function BoothTeaser() {
         <div className="lg:w-[58%]">
           <Eyebrow n="05" className="mb-8 text-mute">The Speaker Booth</Eyebrow>
           <Reveal as="h2" className="display t-h2">
-            30 seconds. One topic. <span className="serif text-signal">No script.</span>
+            30 seconds. One topic. No script.
           </Reveal>
           <Reveal as="p" className="t-lead mt-8 max-w-lg text-bone/75" delay={0.1}>
             The fastest way to stop fearing the mic is to pick one up. Get a surprise topic, speak for half a minute, and see your pace, filler words and fluency score.
           </Reveal>
 
-          <Fade className="mt-12 max-w-2xl rounded-[1.75rem] border border-line bg-ink/60 p-7 backdrop-blur-md" delay={0.15}>
+          <Fade className="mt-12 max-w-2xl rounded-card border border-line bg-ink-2 p-7" delay={0.15}>
             <div className="flex items-center justify-between">
               <span className="label text-mute">Your impromptu topic</span>
               <span className="label tabular-nums text-signal">00:30</span>

@@ -14,8 +14,8 @@ export function Photo({ src, alt, sizes, className }: { src: string; alt: string
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
-      <div className={clsx("flex items-end bg-gradient-to-br from-violet via-signal to-signal-2 p-4", className)}>
-        <span className="display text-2xl text-ink">{alt}</span>
+      <div className={clsx("flex items-end bg-ink-3 p-4", className)}>
+        <span className="display-soft text-xl text-bone/70">{alt}</span>
       </div>
     );
   }
@@ -68,7 +68,7 @@ export default function Archive() {
           <div className="md:col-span-7">
             <Eyebrow n="10" className="mb-8 text-mute">The live archive</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              Proof, <span className="serif text-signal">on stage.</span>
+              Proof, on stage.
             </Reveal>
           </div>
           <div className="flex flex-wrap gap-2 md:col-span-5 md:justify-end" role="tablist" aria-label="Filter archive">
@@ -110,7 +110,7 @@ export default function Archive() {
         </ul>
       </div>
 
-      <div ref={float} aria-hidden className="pointer-events-none fixed left-0 top-0 z-30 hidden h-[17rem] w-[25rem] -translate-x-1/2 -translate-y-1/2 scale-0 overflow-hidden rounded-2xl opacity-0 md:block">
+      <div ref={float} aria-hidden className="pointer-events-none fixed left-0 top-0 z-30 hidden h-[17rem] w-[25rem] -translate-x-1/2 -translate-y-1/2 scale-0 overflow-hidden rounded-card opacity-0 md:block">
         {armed &&
           ARCHIVE.map((a, n) => (
             <div key={a.title} className={clsx("absolute inset-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]", hover === n ? "scale-100 opacity-100" : "scale-110 opacity-0")}>

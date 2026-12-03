@@ -23,7 +23,7 @@ function Enquiry() {
 
   return (
     <form
-      className="rounded-[2rem] bg-ink p-6 text-bone sm:p-10"
+      className="rounded-card bg-ink p-6 text-bone sm:p-10"
       onSubmit={(e) => {
         e.preventDefault();
         if (ready) window.open(waMessage(message), "_blank", "noopener,noreferrer");
@@ -91,7 +91,7 @@ export default function PartnersPage() {
     <>
       <PageHero
         eyebrow="For companies, brands & institutions"
-        title={<>Meet India&apos;s next leaders <span className="serif text-signal">early.</span></>}
+        title={<>Meet India&apos;s next leaders early.</>}
         lead="InteractUp is a registered national NGO with a growing network of students and young professionals across India. Bring your brand, your leaders or your cause into the rooms where they learn to lead."
         stage={{ shape: "globe", x: 0.52, y: 0, scale: 1.12, spin: 0.12, rotX: 0.28, warm: 0.45, opacity: 1 }}
       >
@@ -103,11 +103,11 @@ export default function PartnersPage() {
         <div className="wrap">
           <Eyebrow n="01" className="mb-8 opacity-70">The audience</Eyebrow>
           <Reveal as="h2" className="display t-h2 max-w-[18ch]">
-            Ambitious, vocal and <span className="serif text-signal">paying attention.</span>
+            Ambitious, vocal and paying attention.
           </Reveal>
           <Fade as="ul" stagger={0.07} className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-5">
             {STATS.map((s, i) => (
-              <li key={s.label} className={clsx("flex min-h-[15rem] flex-col justify-between rounded-[1.5rem] p-6", i === 0 ? "bg-signal" : i === 4 ? "bg-ink text-bone" : "bg-paper shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)]", i === 0 && "col-span-2 lg:col-span-1")}>
+              <li key={s.label} className={clsx("flex min-h-[15rem] flex-col justify-between rounded-card p-6", i === 0 ? "bg-signal" : i === 4 ? "bg-ink text-bone" : "bg-paper shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)]", i === 0 && "col-span-2 lg:col-span-1")}>
                 <p className="display text-[clamp(2.8rem,5vw,4.6rem)]"><Counter to={s.value} suffix={s.suffix} /></p>
                 <div>
                   <p className="display-soft text-xl">{s.label}</p>
@@ -143,11 +143,11 @@ export default function PartnersPage() {
         <div className="wrap">
           <Eyebrow n="02" className="mb-8 text-mute">Ways to work together</Eyebrow>
           <Reveal as="h2" className="display t-h2 max-w-[16ch]">
-            Six formats. <span className="serif text-signal">Or</span> invent a seventh.
+            Six formats. Or invent a seventh.
           </Reveal>
           <Fade as="ul" stagger={0.07} className="mt-14 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {PARTNER_FORMATS.map((f) => (
-              <li key={f.n} className="group relative flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-[1.75rem] border border-line bg-ink-2/80 p-7 backdrop-blur-md">
+              <li key={f.n} className="group relative flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-card border border-line bg-ink-2/80 p-7 backdrop-blur-md">
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-y-100" />
                 <div className="relative flex items-center justify-between transition-colors duration-500 group-hover:text-ink">
                   <span className="display text-5xl text-signal transition-colors duration-500 group-hover:text-ink">{f.n}</span>
@@ -168,7 +168,7 @@ export default function PartnersPage() {
           <div className="lg:ml-auto lg:w-[54%]">
             <Eyebrow n="03" className="mb-8 text-mute">For colleges & student leaders</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              Bring a chapter to <span className="serif text-signal">your campus.</span>
+              Bring a chapter to your campus.
             </Reveal>
             <Reveal as="p" className="t-lead mt-8 max-w-lg text-bone/75" delay={0.1}>
               45+ campuses already run InteractUp formats, from Tier-1 B-schools to regional universities. We bring the playbook, the competitions and the national network. You bring the room.
@@ -199,7 +199,7 @@ export default function PartnersPage() {
           <div className="lg:col-span-5">
             <Eyebrow n="04" className="mb-8 opacity-70">Partnership enquiry</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              Tell us what you&apos;re <span className="serif text-signal">building.</span>
+              Tell us what you&apos;re building.
             </Reveal>
             <Reveal as="p" className="t-lead mt-8 max-w-md text-ink/70" delay={0.1}>
               Two lines is enough. A real person from the team replies, usually within a day.

@@ -100,7 +100,7 @@ export default function CirclePage() {
           ) : (
             <div key="result">
               <h1 data-q className="display t-h1 max-w-[14ch]">
-                Your circle is <span className="serif text-signal">waiting.</span>
+                Your circle is waiting.
               </h1>
               <p data-q className="t-lead mt-6 max-w-lg text-bone/80">
                 Based on your answers, start with these three. The first is your best match.

@@ -45,7 +45,7 @@ export default function Manifesto() {
       <div className="wrap">
         <Eyebrow n="01" className="mb-10 text-mute">Why we exist</Eyebrow>
         <p ref={text} className="display-soft max-w-[22ch] text-[clamp(2.1rem,6.1vw,6.6rem)] leading-[1.02]">
-          Nobody is born with a voice. You <span className="serif text-signal">practise</span> one, in rooms where it&apos;s safe to shake. We build those rooms: on campuses, in cities and on national stages.
+          Nobody is born with a voice. You practise one, in rooms where it&apos;s safe to shake. We build those rooms: on campuses, in cities and on national stages.
         </p>
 
         <div className="mt-[14vh]">

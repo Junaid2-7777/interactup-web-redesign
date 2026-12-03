@@ -18,7 +18,7 @@ export default function TeamPage() {
     <>
       <PageHero
         eyebrow="Leadership & governance · Tenure 2026–27"
-        title={<>The people who <span className="serif text-signal">make</span> it happen.</>}
+        title={<>The people who make it happen.</>}
         lead="The National Core Committee is a team of students and alumni united by one purpose: empowering individuals, nurturing talent and creating opportunities for growth."
         stage={{ shape: "orb", x: 0.52, y: 0, scale: 1.15, spin: 0.14, warm: 0.6, opacity: 1 }}
         facts={[
@@ -38,7 +38,7 @@ export default function TeamPage() {
             <div className="md:col-span-8">
               <Eyebrow n="01" className="mb-8 opacity-70">National Core Committee</Eyebrow>
               <Reveal as="h2" className="display t-h2">
-                Ten leaders. One <span className="serif text-signal">tenure.</span>
+                Ten leaders. One tenure.
               </Reveal>
             </div>
             <Reveal as="p" className="t-body max-w-sm text-ink/70 md:col-span-4" delay={0.1}>
@@ -50,7 +50,7 @@ export default function TeamPage() {
             {COMMITTEE.map((m, i) => (
               <li key={m.name} className="group" data-cursor={m.name}>
                 <div className="relative">
-                  <Avatar name={m.name} img={m.img} className="aspect-[4/5] rounded-[1.5rem]" />
+                  <Avatar name={m.name} img={m.img} className="aspect-[4/5] rounded-card" />
                   <span className="label absolute left-3 top-3 rounded-full bg-bone/90 px-2.5 py-1 text-ink">{String(i + 1).padStart(2, "0")}</span>
                   {m.role === "President" && <span className="label absolute right-3 top-3 rounded-full bg-signal px-2.5 py-1 text-ink">President</span>}
                 </div>
@@ -68,7 +68,7 @@ export default function TeamPage() {
           <div className="lg:ml-auto lg:w-[56%]">
             <Eyebrow n="02" className="mb-8 text-mute">Executive & volunteer privilege charter</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              Lead here. Leave with <span className="serif text-signal">more.</span>
+              Lead here. Leave with more.
             </Reveal>
             <Reveal as="p" className="t-lead mt-8 max-w-lg text-bone/75" delay={0.1}>
               If you serve on the National Core Committee and volunteer for the NGO, this is what your tenure earns you.

@@ -302,8 +302,8 @@ export function Counter({ to, suffix = "", className, format = true }: { to: num
     const ctx = gsap.context(() => {
       gsap.to(o, {
         v: to,
-        duration: 2.4,
-        ease: "expo.out",
+        duration: 1.2,
+        ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 92%", once: true },
         onUpdate: () => {
           el.textContent = fmt(o.v);
@@ -332,9 +332,8 @@ export function Marquee({ children, className, speed = 32, reverse }: { children
 
 export function Eyebrow({ n, children, className }: { n?: string; children: ReactNode; className?: string }) {
   return (
-    <div className={clsx("label flex items-center gap-3", className)}>
-      {n && <span className="opacity-50">({n})</span>}
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-signal" />
+    <div className={clsx("label flex items-baseline gap-3", className)}>
+      {n && <span className="num opacity-60">{n}</span>}
       <span>{children}</span>
     </div>
   );

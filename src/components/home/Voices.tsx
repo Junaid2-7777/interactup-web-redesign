@@ -41,7 +41,7 @@ export default function Voices() {
         <Eyebrow n="09" className="mb-10 opacity-70">In their words</Eyebrow>
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-9">
-            <span className="serif block text-[clamp(5rem,10vw,10rem)] leading-[0.5] text-signal" aria-hidden>“</span>
+            
             <blockquote key={i} ref={quote} className="display-soft mt-2 min-h-[6.5em] text-[clamp(1.7rem,4vw,4rem)] leading-[1.06] sm:min-h-[5.4em]">
               {v.quote}
             </blockquote>
@@ -53,7 +53,7 @@ export default function Voices() {
                 type="button"
                 onClick={() => setI(n)}
                 aria-pressed={n === i}
-                className={clsx("group relative overflow-hidden rounded-2xl p-4 text-left transition-colors duration-500", n === i ? "bg-ink text-bone" : "shadow-[inset_0_0_0_1px_rgba(8,8,10,0.14)] hover:bg-ink/5")}
+                className={clsx("group relative overflow-hidden rounded-card p-4 text-left transition-colors duration-500", n === i ? "bg-ink text-bone" : "shadow-[inset_0_0_0_1px_rgba(8,8,10,0.14)] hover:bg-ink/5")}
               >
                 <span className="display-soft block text-xl">{x.name}</span>
                 <span className="label mt-1 block opacity-60">{x.role}</span>

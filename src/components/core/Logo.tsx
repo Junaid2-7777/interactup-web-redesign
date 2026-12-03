@@ -31,8 +31,8 @@ export default function Logo({ className }: { className?: string }) {
   return (
     <span className={clsx("inline-flex items-center gap-2.5", className)}>
       <Mark className="h-8 w-8" />
-      <span className="display-soft text-[1.35rem] leading-none tracking-[-0.04em]">
-        Interact<span className="serif text-[1.5rem]">Up</span>
+      <span className="display text-[1.3rem] leading-none tracking-[-0.03em]">
+        InteractUp
       </span>
     </span>
   );

@@ -15,7 +15,7 @@ export default function Colleges() {
           <div className="lg:col-span-6">
             <Eyebrow n="07" className="mb-8 opacity-70">For colleges · University Immersion Program</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              Where theory meets a <span className="serif text-signal">live market.</span>
+              Where theory meets a live market.
             </Reveal>
             <Reveal as="p" className="t-lead mt-8 max-w-lg text-ink/70" delay={0.1}>
               A customisable 2–7 day programme in New Delhi for your cohort. Students get a seed amount and a real market to multiply it in, then ten strategic mind games, expert workshops and a grand finale.
@@ -45,7 +45,7 @@ export default function Colleges() {
             <Estimator compact />
             <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {IMMERSION.facts.map((f) => (
-                <li key={f.k} className="rounded-2xl p-4 shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)]">
+                <li key={f.k} className="rounded-card p-4 shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)]">
                   <p className="label opacity-50">{f.k}</p>
                   <p className="display-soft mt-2 text-lg leading-tight">{f.v}</p>
                 </li>

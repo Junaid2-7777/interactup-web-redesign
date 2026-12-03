@@ -304,13 +304,13 @@ export default function BoothPage() {
               <div key="idle">
                 <Eyebrow className="mb-8 text-mute">The Speaker Booth · Stage-anxiety annihilator</Eyebrow>
                 <Reveal as="h1" className="display t-h1" by="words" stagger={0.06}>
-                  30 seconds. <span className="serif text-signal">Go.</span>
+                  30 seconds. Go.
                 </Reveal>
                 <Reveal as="p" className="t-lead mt-7 max-w-lg text-bone/80" delay={0.25}>
                   One surprise topic, half a minute, no script. When the clock stops you get your pace, filler words, talk time and a fluency score.
                 </Reveal>
 
-                <Fade className="mt-10 max-w-2xl rounded-[1.75rem] border border-line bg-ink/65 p-7 backdrop-blur-md" delay={0.35}>
+                <Fade className="mt-10 max-w-2xl rounded-card border border-line bg-ink-2 p-7" delay={0.35}>
                   <div className="flex items-center justify-between">
                     <span className="label text-mute">Your impromptu topic</span>
                     <button type="button" onClick={shuffle} className="label ulink text-bone">Shuffle ↻</button>
@@ -355,7 +355,7 @@ export default function BoothPage() {
                   <div className="h-px origin-left bg-signal transition-transform duration-100 ease-linear" style={{ transform: `scaleX(${1 - left / DURATION})` }} />
                 </div>
                 <div className="mt-6 max-w-2xl"><Waveform live={micOk} /></div>
-                <div className="mt-4 max-w-2xl rounded-2xl border border-line bg-ink/60 p-5 backdrop-blur-md">
+                <div className="mt-4 max-w-2xl rounded-card border border-line bg-ink-2 p-5">
                   <p className="label mb-2 text-mute">Live transcript</p>
                   <p className="t-body min-h-[3em] text-bone/85">
                     {text ||
@@ -375,7 +375,7 @@ export default function BoothPage() {
               <div key="nomic">
                 <Eyebrow className="mb-6 text-signal">Practice run complete</Eyebrow>
                 <h2 className="display t-h1">
-                  {Math.round(result.seconds)} seconds, <span className="serif text-signal">done.</span>
+                  {Math.round(result.seconds)} seconds, done.
                 </h2>
                 <p className="t-lead mt-6 max-w-lg text-bone/80">
                   You showed up, and that&apos;s the hard part. Allow microphone access in your browser to get the full scorecard: pace, filler words, talk time and a fluency score.
@@ -393,7 +393,7 @@ export default function BoothPage() {
                 <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
                   <p className="display text-[clamp(8rem,20vw,18rem)] leading-[0.8]">
                     {result.score}
-                    <span className="serif text-[0.35em] text-signal">/100</span>
+                    <span className="text-[0.3em] font-medium tracking-normal opacity-50">/100</span>
                   </p>
                   <div className="pb-3">
                     <p className="label text-mute">Fluency score · practice estimate</p>
@@ -408,7 +408,7 @@ export default function BoothPage() {
                     { k: "Talk time", v: `${Math.round(result.talk * 100)}%`, u: `of ${Math.round(result.seconds)}s`, hint: "" },
                     { k: "Pauses", v: `${result.pauses}`, u: `longest ${result.longest.toFixed(1)}s`, hint: "" },
                   ].map((m) => (
-                    <li key={m.k} className="rounded-2xl border border-line bg-ink/60 p-4 backdrop-blur-md">
+                    <li key={m.k} className="rounded-card border border-line bg-ink-2 p-4">
                       <p className="label text-mute">{m.k}</p>
                       <p className="display mt-3 text-5xl">{m.v}</p>
                       <p className="label mt-2 text-mute">{m.u}</p>
@@ -417,7 +417,7 @@ export default function BoothPage() {
                 </ul>
 
                 {result.transcript && (
-                  <div className="mt-3 max-w-2xl rounded-2xl border border-line bg-ink/60 p-5 backdrop-blur-md">
+                  <div className="mt-3 max-w-2xl rounded-card border border-line bg-ink-2 p-5">
                     <p className="label mb-2 text-mute">What we heard · {result.words} words</p>
                     <p className="t-body text-bone/80">{result.transcript}</p>
                   </div>
@@ -456,7 +456,7 @@ export default function BoothPage() {
           <div className="lg:col-span-5">
             <Eyebrow n="01" className="mb-8 opacity-70">How the booth scores you</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              Honest numbers. <span className="serif text-signal">Kind</span> room.
+              Honest numbers. Kind room.
             </Reveal>
             <Reveal as="p" className="t-lead mt-8 max-w-md text-ink/70" delay={0.1}>
               The booth is a mirror, not a judge. It measures the mechanics so you can stop worrying about them. The real feedback comes from people, in a weekend battle.

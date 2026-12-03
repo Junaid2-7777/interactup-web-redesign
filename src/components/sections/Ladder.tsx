@@ -74,7 +74,7 @@ export default function Ladder({ eyebrow = "06" }: { eyebrow?: string }) {
           <div className="lg:col-span-5">
             <Eyebrow n={eyebrow} className="mb-8 opacity-70">The streak ladder</Eyebrow>
             <Reveal as="h2" className="display t-h2">
-              Lose a round. <span className="serif text-signal">Keep</span> your rank.
+              Lose a round. Keep your rank.
             </Reveal>
             <Reveal as="p" className="t-lead mt-8 max-w-md text-ink/70" delay={0.1}>
               Six rungs from Bronze to Gold. Every win earns a certificate with a verification ID for your résumé and LinkedIn. A loss pauses your streak. It never resets your level.
@@ -94,7 +94,7 @@ export default function Ladder({ eyebrow = "06" }: { eyebrow?: string }) {
           </div>
 
           <Fade className="lg:col-span-7" delay={0.1}>
-            <div className="rounded-[2rem] bg-ink p-6 text-bone sm:p-9">
+            <div className="rounded-card bg-ink p-6 text-bone sm:p-9">
               <div className="flex items-center justify-between">
                 <span className="label text-mute">Streak simulator</span>
                 <span className="label">
@@ -137,7 +137,7 @@ export default function Ladder({ eyebrow = "06" }: { eyebrow?: string }) {
               <ul className="mt-8 space-y-2 border-t border-line pt-5" aria-live="polite">
                 {log.map((l, i) => (
                   <li key={l.t + i} className={clsx("t-body flex gap-3 transition-opacity", i === 0 ? "opacity-100" : "opacity-40")}>
-                    <span className={clsx("mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full", l.kind === "win" ? "bg-signal" : l.kind === "loss" ? "bg-violet" : "bg-mute")} />
+                    <span className={clsx("mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full", l.kind === "win" ? "bg-signal" : l.kind === "loss" ? "bg-bone" : "bg-mute")} />
                     {l.t}
                   </li>
                 ))}

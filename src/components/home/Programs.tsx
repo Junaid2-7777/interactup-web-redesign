@@ -11,7 +11,7 @@ export function ProgramCard({ p, index, className }: { p: Program; index: number
     <TLink
       href={href}
       data-cursor={p.internal ? "Open" : "Apply"}
-      className={`group relative flex shrink-0 flex-col justify-between overflow-hidden rounded-[1.75rem] border border-line bg-ink-2/80 p-7 text-bone backdrop-blur-md transition-[transform,border-color] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-2 hover:border-transparent ${className ?? ""}`}
+      className={`group relative flex shrink-0 flex-col justify-between overflow-hidden rounded-card border border-line bg-ink-2 p-7 text-bone transition-[transform,border-color] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-2 hover:border-transparent ${className ?? ""}`}
     >
       <span className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-y-100" />
       <div className="relative flex items-center justify-between transition-colors duration-500 group-hover:text-ink">
@@ -89,7 +89,7 @@ export default function Programs() {
         >
           <div className="flex w-[82vw] shrink-0 snap-start flex-col justify-center pr-10 sm:w-[60vw] lg:w-[46vw]">
             <h2 className="display t-h2">
-              {PROGRAMS.length} ways to raise your <span className="serif text-signal">voice.</span>
+              {PROGRAMS.length} ways to raise your voice.
             </h2>
             <p className="t-lead mt-6 max-w-md text-bone/75">
               National competitions, leadership tenures, founder circles and wellness rooms. Almost all of it is free.

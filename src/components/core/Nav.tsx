@@ -19,24 +19,36 @@ export default function Nav() {
   const panel = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
 
-  // hide on scroll down, return on scroll up
+  // The bar never leaves. It reads the surface beneath it and takes that tone,
+  // so it belongs to whichever chapter is passing under it.
+  const [tone, setTone] = useState<"dark" | "light">("dark");
+  const [atTop, setAtTop] = useState(true);
   useEffect(() => {
     const el = header.current;
     if (!el) return;
-    let lastY = window.scrollY;
-    let hidden = false;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const down = y > lastY && y > 160;
-      if (down !== hidden && Math.abs(y - lastY) > 4) {
-        hidden = down;
-        gsap.to(el, { yPercent: hidden ? -110 : 0, duration: 0.7, ease: "expo", overwrite: true });
-      }
-      lastY = y;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      setAtTop(window.scrollY < 12);
+      const hit = document
+        .elementsFromPoint(window.innerWidth / 2, el.offsetHeight - 6)
+        .find((n) => !el.contains(n));
+      setTone(hit?.closest(".sheet, [data-tone='light']") ? "light" : "dark");
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    queue();
+    const timers = [300, 900, 1800].map((ms) => window.setTimeout(queue, ms));
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, [pathname]);
 
   // menu open / close choreography
   useEffect(() => {
@@ -45,7 +57,6 @@ export default function Nav() {
     tl.current?.kill();
     if (open) {
       app.lenis?.stop();
-      gsap.to(header.current, { yPercent: 0, duration: 0.4 });
       tl.current = gsap
         .timeline()
         .set(el, { display: "block" })
@@ -78,7 +89,19 @@ export default function Nav() {
         Skip to content
       </a>
 
-      <header ref={header} className="fixed inset-x-0 top-0 z-[80] text-white mix-blend-difference">
+      <header
+        ref={header}
+        className={clsx(
+          "fixed inset-x-0 top-0 z-[80] border-b transition-[background-color,color,border-color,backdrop-filter] duration-500 ease-out",
+          open
+            ? "border-transparent bg-transparent text-bone"
+            : tone === "light"
+              ? "border-ink/10 bg-bone/85 text-ink backdrop-blur-xl"
+              : atTop
+                ? "border-transparent bg-transparent text-bone"
+                : "border-white/10 bg-ink/75 text-bone backdrop-blur-xl",
+        )}
+      >
         <div className="wrap flex h-[var(--nav-h)] items-center justify-between">
           <TLink href="/" aria-label="InteractUp — home" className="-ml-1 p-1" onClick={() => setOpen(false)}>
             <Logo />
@@ -86,7 +109,7 @@ export default function Nav() {
 
           <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
             {PRIMARY.map((n) => (
-              <TLink key={n.href} href={n.href} className="label ulink" data-active={pathname === n.href}>
+              <TLink key={n.href} href={n.href} className="ulink text-[0.9375rem] font-medium tracking-[-0.005em]" data-active={pathname === n.href}>
                 {n.label}
               </TLink>
             ))}
@@ -107,9 +130,9 @@ export default function Nav() {
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
                 aria-controls="site-menu"
-                className="group flex h-11 items-center gap-3 rounded-full pl-4 pr-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.3)]"
+                className="group flex h-11 items-center gap-3 rounded-full pl-4 pr-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_30%,transparent)]"
               >
-                <span className="label">{open ? "Close" : "Menu"}</span>
+                <span className="text-[0.875rem] font-medium">{open ? "Close" : "Menu"}</span>
                 <span className="relative block h-3 w-6">
                   <span className={clsx("absolute left-0 h-px w-6 bg-current transition-all duration-500 ease-[var(--ease-out-expo)]", open ? "top-1/2 rotate-45" : "top-0.5")} />
                   <span className={clsx("absolute left-0 h-px bg-current transition-all duration-500 ease-[var(--ease-out-expo)]", open ? "top-1/2 w-6 -rotate-45" : "top-[9px] w-4 group-hover:w-6")} />
@@ -145,7 +168,7 @@ export default function Nav() {
                     data-cursor="Open"
                   >
                     <span className="flex items-baseline gap-5 overflow-hidden">
-                      <span data-m-fade className="label w-6 text-mute">{String(i + 1).padStart(2, "0")}</span>
+                      <span data-m-fade className="num w-6 text-mute">{String(i + 1).padStart(2, "0")}</span>
                       <span className="overflow-hidden pb-[0.1em]">
                         <span
                           data-m-line
