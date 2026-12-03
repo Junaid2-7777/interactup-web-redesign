@@ -104,7 +104,7 @@ export default function ProgramsPage() {
             <div key={t.id} id={t.id.toLowerCase()} className="grid scroll-mt-32 gap-6 py-10 lg:grid-cols-12">
               <div className="lg:col-span-3">
                 <div className="lg:sticky lg:top-[calc(var(--nav-h)+5.5rem)]">
-                  <Reveal as="h2" className="display t-h2 text-signal">{t.id}</Reveal>
+                  <Reveal as="h2" className="display t-h2">{t.id}</Reveal>
                   <p className="t-body mt-3 text-bone/65">{t.line}</p>
                 </div>
               </div>

@@ -75,16 +75,15 @@ export default function TeamPage() {
             </Reveal>
 
             <div className="mt-12">
-              {COMMITTEE_BENEFITS.map((b, i) => (
+              {COMMITTEE_BENEFITS.map((b) => (
                 <div key={b.title} className="group">
                   <Rule />
                   <div className="grid grid-cols-12 items-baseline gap-4 py-6 transition-[padding] duration-700 ease-[var(--ease-out-expo)] group-hover:pl-3">
-                    <span className="label col-span-2 text-signal sm:col-span-1">0{i + 1}</span>
-                    <div className="col-span-10 sm:col-span-5">
+                    <div className="col-span-12 sm:col-span-6">
                       <p className="label text-mute">{b.k}</p>
                       <h3 className="display-soft t-h4 mt-1.5 transition-colors duration-500 group-hover:text-signal">{b.title}</h3>
                     </div>
-                    <p className="t-body col-span-10 col-start-3 text-bone/65 sm:col-span-6 sm:col-start-auto">{b.body}</p>
+                    <p className="t-body col-span-12 text-bone/65 sm:col-span-6">{b.body}</p>
                   </div>
                 </div>
               ))}

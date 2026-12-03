@@ -147,10 +147,10 @@ export default function PartnersPage() {
           </Reveal>
           <Fade as="ul" stagger={0.07} className="mt-14 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {PARTNER_FORMATS.map((f) => (
-              <li key={f.n} className="group relative flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-card border border-line bg-ink-2/80 p-7 backdrop-blur-md">
+              <li key={f.n} className="group relative flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-card border border-line bg-ink-2 p-7">
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-signal transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-y-100" />
                 <div className="relative flex items-center justify-between transition-colors duration-500 group-hover:text-ink">
-                  <span className="display text-5xl text-signal transition-colors duration-500 group-hover:text-ink">{f.n}</span>
+                  <span className="num opacity-60">{f.n}</span>
                   <span className="label opacity-70">{f.fit}</span>
                 </div>
                 <div className="relative transition-colors duration-500 group-hover:text-ink">
@@ -180,7 +180,7 @@ export default function PartnersPage() {
                 ["Go national", "Your winners move up the ladder to inter-college showcases and the Youth Summit."],
               ].map(([a, b], i) => (
                 <li key={a} className="grid grid-cols-12 items-baseline gap-4 border-t border-line py-5 last:border-b">
-                  <span className="label col-span-2 text-signal sm:col-span-1">0{i + 1}</span>
+                  <span className="num col-span-2 text-mute sm:col-span-1">0{i + 1}</span>
                   <span className="display-soft t-h4 col-span-10 sm:col-span-4">{a}</span>
                   <span className="t-body col-span-10 col-start-3 text-bone/65 sm:col-span-7 sm:col-start-auto">{b}</span>
                 </li>

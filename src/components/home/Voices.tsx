@@ -21,6 +21,7 @@ export default function Voices() {
       SplitText.create(el, {
         type: "lines",
         mask: "lines",
+        linesClass: "split-line",
         autoSplit: true,
         onSplit: (self) => gsap.from(self.lines, { yPercent: 115, duration: 1.1, ease: "expo", stagger: 0.07 }),
       });
@@ -42,7 +43,7 @@ export default function Voices() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-9">
             
-            <blockquote key={i} ref={quote} className="display-soft mt-2 min-h-[6.5em] text-[clamp(1.7rem,4vw,4rem)] leading-[1.06] sm:min-h-[5.4em]">
+            <blockquote key={i} ref={quote} className="quote min-h-[7em] text-[clamp(1.85rem,3.9vw,4rem)] sm:min-h-[5.8em]">
               {v.quote}
             </blockquote>
           </div>

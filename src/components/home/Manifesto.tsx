@@ -44,7 +44,7 @@ export default function Manifesto() {
     <section id="manifesto" ref={root} className="relative pb-[18vh] pt-[22vh]">
       <div className="wrap">
         <Eyebrow n="01" className="mb-10 text-mute">Why we exist</Eyebrow>
-        <p ref={text} className="display-soft max-w-[22ch] text-[clamp(2.1rem,6.1vw,6.6rem)] leading-[1.02]">
+        <p ref={text} className="display max-w-[20ch] text-[clamp(2rem,5.2vw,5.4rem)] leading-[1.06]">
           Nobody is born with a voice. You practise one, in rooms where it&apos;s safe to shake. We build those rooms: on campuses, in cities and on national stages.
         </p>
 
@@ -55,22 +55,21 @@ export default function Manifesto() {
           </div>
           <Rule />
           <Fade as="ul" stagger={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {TRACKS.map((t, i) => {
+            {TRACKS.map((t) => {
               const items = PROGRAMS.filter((p) => p.track === t.id);
               return (
                 <li key={t.id} className="group relative border-b border-line lg:border-b-0 lg:border-r lg:last:border-r-0">
                   <TLink href={`/programs#${t.id.toLowerCase()}`} className="block h-full px-0 py-8 transition-colors duration-500 hover:bg-white/[0.04] sm:px-6 lg:min-h-[21rem] lg:py-9" data-cursor="Explore">
-                    <div className="flex items-start justify-between">
-                      <span className="label text-mute">0{i + 1}</span>
+                    <div className="flex items-start justify-end">
                       <Arrow className="text-mute transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-signal" />
                     </div>
-                    <h3 className="display t-h2 mt-10 transition-[font-stretch,color] duration-700 ease-[var(--ease-out-expo)] group-hover:text-signal group-hover:[font-stretch:100%]">
+                    <h3 className="display t-h2 mt-8 transition-colors duration-500 group-hover:text-signal">
                       {t.id}
                     </h3>
                     <p className="t-body mt-3 text-bone/70">{t.line}</p>
                     <ul className="mt-6 space-y-1.5">
                       {items.slice(0, 4).map((p) => (
-                        <li key={p.slug} className="label text-mute transition-colors duration-500 group-hover:text-bone/80">{p.name}</li>
+                        <li key={p.slug} className="label font-normal text-mute transition-colors duration-500 group-hover:text-bone/80">{p.name}</li>
                       ))}
                     </ul>
                   </TLink>

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, isTouch, scrollTo } from "@/lib/app";
 import { LINKS, NAV } from "@/lib/site";
-import { Btn, Eyebrow, Fade, Reveal, TLink, useStage } from "@/components/ui";
+import { Btn, Fade, Reveal, TLink, useStage } from "@/components/ui";
 import { Mark } from "./Logo";
 
 const WORD = "InteractUp".split("");
@@ -45,7 +45,6 @@ export default function Footer() {
   return (
     <footer ref={root} className="relative z-10 text-bone">
       <section className="wrap flex min-h-[100svh] flex-col justify-end pb-16 pt-40">
-        <Eyebrow className="mb-8 text-mute">Your turn</Eyebrow>
         <Reveal as="h2" className="display t-h1 max-w-[12ch]">
           You don&apos;t have to be great to start.
         </Reveal>
@@ -107,14 +106,14 @@ export default function Footer() {
               <li><TLink href="/partners#enquire" className="ulink t-body">Partnership enquiry</TLink></li>
               <li><TLink href="/immersion#estimate" className="ulink t-body">Immersion proposal</TLink></li>
             </ul>
-            <button type="button" onClick={() => scrollTo(0)} className="label ulink mt-8">Back to top ↑</button>
+            <button type="button" onClick={() => scrollTo(0)} className="label ulink mt-8">Back to top</button>
           </div>
         </div>
 
         <div ref={word} className="select-none overflow-hidden px-[var(--gutter)]" aria-hidden>
           <div className="flex justify-between font-[family-name:var(--font-display)] uppercase leading-[0.78] text-bone" style={{ fontSize: "clamp(3.6rem, 17.2vw, 22rem)", letterSpacing: "-0.05em" }}>
             {WORD.map((c, i) => (
-              <span key={i} data-l className={i >= 8 ? "text-signal" : undefined} style={{ fontVariationSettings: '"wght" 300, "wdth" 76, "opsz" 96' }}>
+              <span key={i} data-l style={{ fontVariationSettings: '"wght" 300, "wdth" 76, "opsz" 96' }}>
                 {c}
               </span>
             ))}
@@ -122,9 +121,8 @@ export default function Footer() {
         </div>
 
         <div className="wrap flex flex-col gap-3 border-t border-line py-6 text-mute md:flex-row md:items-center md:justify-between">
-          <p className="label">© 2026 InteractUp. All rights reserved.</p>
-          <p className="label">Registered national youth NGO · India</p>
-          <p className="label">Made for people who start.</p>
+          <p className="label font-normal">© 2026 InteractUp. All rights reserved.</p>
+          <p className="label font-normal">Registered national youth NGO, India</p>
         </div>
       </div>
     </footer>

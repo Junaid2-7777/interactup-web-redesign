@@ -60,7 +60,7 @@ export default function ImmersionPage() {
           <Fade as="ol" stagger={0.1} className="mt-14 grid gap-3 md:grid-cols-4">
             {IMMERSION.cycle.map((c, i) => (
               <li key={c.n} className={clsx("group relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-card p-7 transition-colors duration-500", i === 0 ? "bg-ink text-bone" : "bg-paper shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)] hover:bg-ink hover:text-bone")}>
-                <span className="display text-6xl text-signal">{c.n}</span>
+                <span className="num opacity-55">Stage {c.n}</span>
                 <div>
                   <h3 className="display-soft t-h4">{c.title}</h3>
                   <p className="t-body mt-3 opacity-70">{c.body}</p>
@@ -118,9 +118,8 @@ export default function ImmersionPage() {
               Teams receive a seed amount and are challenged to multiply it through real tasks in a live market: unit economics, customer discovery, technical problem-solving and negotiation with people who owe them nothing.
             </Reveal>
             <Fade as="ul" stagger={0.06} className="mt-12 grid gap-x-8 sm:grid-cols-2">
-              {IMMERSION.market.map((m, i) => (
+              {IMMERSION.market.map((m) => (
                 <li key={m} className="flex items-baseline gap-4 border-t border-line py-4">
-                  <span className="label text-signal">0{i + 1}</span>
                   <span className="display-soft text-xl">{m}</span>
                 </li>
               ))}
@@ -183,7 +182,7 @@ export default function ImmersionPage() {
               <div key={game} className="sticky top-[calc(var(--nav-h)+1rem)] flex min-h-[24rem] animate-[rise_0.7s_var(--ease-out-expo)] flex-col justify-between rounded-card bg-ink p-8 text-bone">
                 <div className="flex items-center justify-between">
                   <span className="label rounded-full px-3 py-1.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]">{active.cat}</span>
-                  <span className="display text-6xl text-signal">{String(game + 1).padStart(2, "0")}</span>
+                  <span className="num text-bone/55">{String(game + 1).padStart(2, "0")} / 10</span>
                 </div>
                 <div>
                   <h3 className="display t-h3">{active.title}</h3>
@@ -216,12 +215,9 @@ export default function ImmersionPage() {
           </Reveal>
 
           <Fade as="ul" stagger={0.07} className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {IMMERSION.landmarks.map((l, i) => (
+            {IMMERSION.landmarks.map((l) => (
               <li key={l.name} className="group flex min-h-[17rem] flex-col justify-between rounded-card border border-line bg-ink-2 p-6 transition-colors duration-500 hover:border-signal/70">
-                <div className="flex items-center justify-between">
-                  <span className="label text-mute">{l.tag}</span>
-                  <span className="label text-signal">0{i + 1}</span>
-                </div>
+                <span className="label font-normal text-mute">{l.tag}</span>
                 <div>
                   <h3 className="display t-h4 transition-colors duration-500 group-hover:text-signal">{l.name}</h3>
                   <p className="t-body mt-3 text-bone/65">{l.body}</p>
@@ -255,7 +251,7 @@ export default function ImmersionPage() {
               <ol className="mt-6">
                 {IMMERSION.itinerary[day].items.map((it, i) => (
                   <li key={it} className="flex items-baseline gap-5 border-t border-line py-4 last:border-b">
-                    <span className="label text-signal">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="num text-mute">{String(i + 1).padStart(2, "0")}</span>
                     <span className="t-lead text-bone/85">{it}</span>
                   </li>
                 ))}
