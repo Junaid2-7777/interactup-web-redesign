@@ -13,7 +13,7 @@ The idea in one line: **the site has a voice, and it listens to yours.** A singl
 
 | Route | For | What it does |
 | --- | --- | --- |
-| `/` | Everyone | Twelve-chapter scroll story: manifesto, impact map, four audience doors, horizontal programme reel, booth teaser, playable streak ladder, immersion estimator, partner pitch, voices, live archive, committee. |
+| `/` | Everyone | Twelve-chapter scroll story: manifesto, impact map, an audience index, a horizontal programme reel with photographs, booth teaser, playable streak ladder, immersion estimator, partner pitch, voices, live archive, committee. |
 | `/programs` | Students, communities | All 17 programmes across four tracks (Speak · Lead · Build · Belong), filterable, each with a direct application link. |
 | `/booth` | Students | **The 30-Second Speaker Booth.** Surprise topic, countdown, live waveform, live captions, then a scorecard: pace (wpm), filler words, talk time, pauses and a fluency score. Shareable to WhatsApp. |
 | `/immersion` | Colleges | University Immersion Program: pedagogy cycle, performance arenas, the Delhi Market Challenge, an explorer for ten mind games, itinerary tabs and a cohort budget estimator that drafts a proposal request. |
@@ -23,15 +23,17 @@ The idea in one line: **the site has a voice, and it listens to yours.** A singl
 
 ### Designed for four audiences
 
-A persona switch (Student · College · Company · Community) lives in the hero, the menu and the "Four ways in" section. Choosing one re-tunes the hero copy and calls-to-action site-wide and is remembered between visits.
+A persona switch (Student · College · Company · Community) lives in the hero, the menu and the "Four ways in" index. Choosing one re-tunes the hero copy and calls-to-action site-wide and is remembered between visits.
 
 ## Experience details
 
 - **Persistent WebGL stage.** One `THREE.Points` system (26k–72k particles depending on device), nine morph targets blended in a custom vertex shader with per-particle stagger, simplex-noise turbulence that peaks mid-morph, pointer-ray repulsion, depth-of-field, and a cold-violet to hot-vermilion colour temperature that warms as the story progresses.
 - **Voice-reactive.** An in-page `AnalyserNode` turns mic level into shader uniforms. Audio never leaves the device; without permission a soft synthetic "breath" keeps the stage alive.
 - **3D made in Blender.** The microphone, speech-bubble mark and lectern are modelled procedurally in Blender and baked to 211 KB Int16 point clouds (`tools/blender/build_points.py`). The social share image is a Blender render (`tools/blender/render_og.py`).
-- **Motion system.** Lenis smooth scroll and GSAP ScrollTrigger on one clock; masked SplitText reveals that wait for fonts and never play behind a curtain; a pinned horizontal reel with velocity skew; a real-progress preloader; curtain route transitions; a contextual cursor; magnetic buttons; a variable-font wordmark that swells toward the pointer.
-- **Typography.** Bricolage Grotesque (variable width and weight), Instrument Serif italic for the accent voice, Geist and Geist Mono.
+- **Motion system.** Lenis smooth scroll and GSAP ScrollTrigger on one clock; masked SplitText reveals that wait for fonts and never play behind a curtain; a pinned horizontal reel; a real-progress preloader; curtain route transitions; a single-disc cursor that inverts whatever is beneath it; magnetic buttons; a variable-font wordmark that swells toward the pointer.
+- **Typography.** Bricolage Grotesque at its natural width, in sentence case, for headings; Instrument Serif (upright) for quoted speech only; Geist for text and labels; Geist Mono for figures only. Headings carry no coloured or italic accent words.
+- **Colour.** Ink, bone and paper, with one accent (signal orange) reserved for actions, live states and key figures. Violet appears only inside the particle sculpture.
+- **Navigation.** The top bar is always visible and takes the tone of the section beneath it. On wide screens a chapter index sits inside the page gutter, so it never covers content.
 
 ## Engineering notes
 
@@ -78,6 +80,7 @@ public/points/          baked point clouds
 ## Content & credits
 
 - All facts, figures, programme descriptions, testimonials and application links are carried over from the live InteractUp site. Team and event photography is InteractUp's own, copied from the live site into `public/photos/` (WebP).
+- The photographs on the programme cards (`public/photos/programs/`) are placeholders from [Unsplash](https://unsplash.com/license), to be replaced with InteractUp's own.
 - India map geometry: [`@svg-maps/india`](https://github.com/VictorCazanave/svg-maps) (CC BY 4.0).
 - Built with Next.js, React, three.js, GSAP, Lenis and Tailwind CSS, each under its own licence.
 - Design references studied: Lando Norris (OFF+BRAND), Igloo Inc (abeto), Lusion, Active Theory, Obys, Locomotive, Unseen Studio, Cuberto, basement.studio, Dogstudio, Noomo, Resn.

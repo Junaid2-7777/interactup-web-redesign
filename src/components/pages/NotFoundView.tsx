@@ -10,7 +10,7 @@ export default function NotFoundView() {
     <section ref={root} className="relative flex min-h-[100svh] flex-col justify-center pt-[var(--nav-h)]">
       <div className="wrap">
         <Eyebrow className="mb-8 text-mute">Error 404</Eyebrow>
-        <h1 className="display t-mega">
+        <h1 className="display t-h1">
           Lost for words.
         </h1>
         <p className="t-lead mt-8 max-w-md text-bone/75">This page went quiet. The rest of the room is still talking.</p>

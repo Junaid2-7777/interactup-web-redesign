@@ -110,7 +110,7 @@ export default function Preloader() {
           </div>
           <div className="overflow-hidden pb-[0.08em] pt-[0.1em]">
             <span data-out className="block">
-              <span ref={word} className="block text-signal">Speak</span>
+              <span ref={word} className="block">Speak</span>
             </span>
           </div>
         </div>
