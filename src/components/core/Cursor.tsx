@@ -77,7 +77,11 @@ export default function Cursor() {
       probe(e.target as HTMLElement | null);
     };
     const down = () => gsap.to(c, { scale: 0.8, duration: 0.15 });
-    const up = () => gsap.to(c, { scale: 1, duration: 0.35, ease: "back.out(3)" });
+    const up = () => {
+      gsap.to(c, { scale: 1, duration: 0.35, ease: "back.out(3)" });
+      // a click can change what is under the pointer (a dialog opening), so look again
+      window.setTimeout(onScroll, 80);
+    };
     const leave = () => {
       shown = false;
       gsap.to(c, { opacity: 0, duration: 0.25 });
