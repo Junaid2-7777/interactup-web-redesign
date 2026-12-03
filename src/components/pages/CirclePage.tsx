@@ -108,7 +108,7 @@ export default function CirclePage() {
               <div className="mt-10 grid gap-3 md:grid-cols-3 lg:w-[78%]">
                 {matches.map((p, i) => (
                   <div key={p.slug} data-q>
-                    <ProgramCard p={p} index={i} className="h-[24rem] w-full" />
+                    <ProgramCard p={p} className="h-[26rem] w-full" />
                   </div>
                 ))}
               </div>

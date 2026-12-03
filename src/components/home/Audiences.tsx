@@ -1,89 +1,112 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type KeyboardEvent } from "react";
 import clsx from "clsx";
 import { PERSONAS } from "@/lib/site";
 import { useShell } from "@/components/core/Shell";
 import { Btn, Eyebrow, Fade, Reveal, useStageOff } from "@/components/ui";
 
-const TONES = ["bg-ink text-bone", "bg-signal text-ink", "bg-violet text-ink", "bg-paper text-ink"];
+const PLURAL: Record<string, string> = { Student: "Students", College: "Colleges", Company: "Companies", Community: "Communities" };
 
 /**
- * Four audiences, four doors. On desktop the active panel expands; picking one
- * re-tunes the whole site (hero copy, CTAs) for that visitor.
+ * Four audiences, one index. Choosing a row re-tunes the whole site (hero
+ * copy, calls to action) for that visitor.
  */
 export default function Audiences() {
   const root = useRef<HTMLElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const { persona, setPersona } = useShell();
   useStageOff(root);
+
+  const index = Math.max(0, PERSONAS.findIndex((p) => p.id === persona));
+  const active = PERSONAS[index];
+
+  const onKey = (e: KeyboardEvent) => {
+    const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (index + step + PERSONAS.length) % PERSONAS.length;
+    setPersona(PERSONAS[next].id);
+    tabs.current[next]?.focus();
+  };
 
   return (
     <section id="for-you" ref={root} className="sheet py-[14vh]">
       <div className="wrap">
-        <div className="grid gap-8 md:grid-cols-12 md:items-end">
+        <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
-            <Eyebrow n="03" className="mb-8 opacity-70">Who it&apos;s for</Eyebrow>
+            <Eyebrow n="03" className="mb-6 opacity-70">Who it&apos;s for</Eyebrow>
             <Reveal as="h2" className="display t-h2">
               One movement. Four ways in.
             </Reveal>
           </div>
           <Reveal as="p" className="t-body max-w-sm text-ink/70 md:col-span-4" delay={0.1}>
-            Pick the door that fits. The site remembers your choice and points everything at what you came for.
+            Pick the one that fits. The site remembers and points everything at what you came for.
           </Reveal>
         </div>
 
-        <Fade className="mt-14 flex flex-col gap-3 lg:h-[34rem] lg:flex-row">
-          {PERSONAS.map((p, i) => {
-            const active = persona === p.id;
-            return (
-              <article
-                key={p.id}
-                onMouseEnter={() => setPersona(p.id)}
-                onFocus={() => setPersona(p.id)}
-                onClick={() => setPersona(p.id)}
-                className={clsx(
-                  "group relative cursor-pointer overflow-hidden rounded-card p-7 transition-[flex-grow,flex-basis] duration-[900ms] ease-[var(--ease-out-expo)] lg:p-8",
-                  TONES[i],
-                  i === 3 && "shadow-[inset_0_0_0_1px_rgba(8,8,10,0.14)]",
-                  active ? "lg:flex-[3.2_1_0%]" : "lg:flex-[1_1_0%]",
-                )}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="label opacity-70">0{i + 1}</span>
-                  <span className={clsx("label rounded-full px-3 py-1.5 transition-opacity duration-500", active ? "opacity-100" : "opacity-0")} style={{ background: "color-mix(in srgb, currentColor 12%, transparent)" }}>
-                    Viewing as
+        <Fade className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+          <div role="tablist" aria-label="Who are you?" aria-orientation="vertical" onKeyDown={onKey} className="border-t border-line-ink lg:col-span-5">
+            {PERSONAS.map((p, i) => {
+              const on = i === index;
+              return (
+                <button
+                  key={p.id}
+                  ref={(el) => {
+                    tabs.current[i] = el;
+                  }}
+                  role="tab"
+                  type="button"
+                  id={`aud-tab-${p.id}`}
+                  aria-selected={on}
+                  aria-controls="aud-panel"
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => setPersona(p.id)}
+                  className="group flex w-full items-center justify-between gap-4 border-b border-line-ink py-4 text-left lg:py-6"
+                >
+                  <span
+                    className={clsx(
+                      "display text-[clamp(1.9rem,3.6vw,3.5rem)] leading-[1.05] transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]",
+                      on ? "translate-x-0 opacity-100" : "opacity-30 group-hover:translate-x-1.5 group-hover:opacity-70",
+                    )}
+                  >
+                    {PLURAL[p.short] ?? p.short}
                   </span>
-                </div>
+                  <span
+                    aria-hidden
+                    className={clsx("h-2.5 w-2.5 shrink-0 rounded-full bg-signal transition-transform duration-500 ease-[var(--ease-out-expo)]", on ? "scale-100" : "scale-0")}
+                  />
+                </button>
+              );
+            })}
+          </div>
 
-                <h3 className={clsx("display mt-10 text-[clamp(2.2rem,3.6vw,3.8rem)] transition-all duration-700", !active && "lg:[writing-mode:vertical-rl] lg:mt-16 lg:rotate-180 lg:text-[2.6rem]")}>
-                  {p.short === "Community" ? "Communities" : p.short === "Company" ? "Companies" : p.short + "s"}
-                </h3>
-
-                <div className={clsx("grid transition-[grid-template-rows,opacity] duration-[900ms] ease-[var(--ease-out-expo)]", active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-                  <div className="overflow-hidden">
-                    <div className="lg:w-[34rem] lg:max-w-[46vw]">
-                      <p className="display-soft t-h3 mt-8 max-w-[16ch]">{p.headline}</p>
-                      <p className="t-body mt-4 max-w-md opacity-75">{p.lead}</p>
-                      <ul className="mt-6 grid max-w-md grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-                        {p.points.map((pt) => (
-                          <li key={pt} className="label flex items-start gap-2 opacity-80">
-                            <span className="mt-[0.3em] inline-block h-1 w-1 shrink-0 rounded-full bg-current" />
-                            {pt}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="mt-8 flex flex-wrap gap-2.5">
-                        <Btn href={p.primary.href} variant={i === 0 ? "signal" : "ink"} magnetic={false}>{p.primary.label}</Btn>
-                        <Btn href={p.secondary.href} variant="ghost" magnetic={false}>{p.secondary.label}</Btn>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          <div
+            id="aud-panel"
+            role="tabpanel"
+            aria-labelledby={`aud-tab-${active.id}`}
+            className="rounded-card bg-ink p-7 text-bone sm:p-10 lg:col-span-7 lg:p-12"
+          >
+            <div key={active.id} className="flex h-full animate-[aud_0.6s_var(--ease-out-expo)_both] flex-col">
+              <p className="label text-bone/55">{active.label}</p>
+              <p className="display t-h3 mt-4 max-w-[18ch]">{active.headline}</p>
+              <p className="t-body mt-4 max-w-[52ch] text-bone/75">{active.lead}</p>
+              <ul className="mt-8 grid gap-x-8 sm:grid-cols-2">
+                {active.points.map((pt) => (
+                  <li key={pt} className="border-t border-white/12 py-3 text-[0.9375rem] leading-[1.45] text-bone/85">
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex flex-wrap gap-2.5 pt-8">
+                <Btn href={active.primary.href} variant="signal" magnetic={false}>{active.primary.label}</Btn>
+                <Btn href={active.secondary.href} variant="ghost" magnetic={false}>{active.secondary.label}</Btn>
+              </div>
+            </div>
+          </div>
         </Fade>
       </div>
+      <style>{`@keyframes aud{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){#aud-panel>div{animation:none}}`}</style>
     </section>
   );
 }
