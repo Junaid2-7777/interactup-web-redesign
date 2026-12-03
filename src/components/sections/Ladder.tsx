@@ -136,7 +136,7 @@ export default function Ladder({ eyebrow = "06" }: { eyebrow?: string }) {
 
               <ul className="mt-8 space-y-2 border-t border-line pt-5" aria-live="polite">
                 {log.map((l, i) => (
-                  <li key={l.t + i} className={clsx("t-body flex gap-3 transition-opacity", i === 0 ? "opacity-100" : "opacity-40")}>
+                  <li key={l.t + i} className={clsx("t-body flex gap-3 transition-opacity", i === 0 ? "opacity-100" : "opacity-55")}>
                     <span className={clsx("mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full", l.kind === "win" ? "bg-signal" : l.kind === "loss" ? "bg-bone" : "bg-mute")} />
                     {l.t}
                   </li>

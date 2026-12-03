@@ -60,7 +60,7 @@ export default function ImmersionPage() {
           <Fade as="ol" stagger={0.1} className="mt-14 grid gap-3 md:grid-cols-4">
             {IMMERSION.cycle.map((c, i) => (
               <li key={c.n} className={clsx("group relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-card p-7 transition-colors duration-500", i === 0 ? "bg-ink text-bone" : "bg-paper shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)] hover:bg-ink hover:text-bone")}>
-                <span className="num opacity-55">Stage {c.n}</span>
+                <span className="num opacity-70">Stage {c.n}</span>
                 <div>
                   <h3 className="display-soft t-h4">{c.title}</h3>
                   <p className="t-body mt-3 opacity-70">{c.body}</p>
@@ -95,7 +95,7 @@ export default function ImmersionPage() {
               <div key={a.title} className="group">
                 <Rule />
                 <div className="grid grid-cols-12 items-baseline gap-4 py-6 transition-[padding] duration-700 ease-[var(--ease-out-expo)] group-hover:pl-3">
-                  <span className="label col-span-2 opacity-50 sm:col-span-1">0{i + 1}</span>
+                  <span className="label col-span-2 opacity-65 sm:col-span-1">0{i + 1}</span>
                   <h3 className="display-soft t-h4 col-span-10 sm:col-span-5">{a.title}</h3>
                   <p className="t-body col-span-10 col-start-3 text-ink/70 sm:col-span-6 sm:col-start-auto">{a.body}</p>
                 </div>
@@ -167,13 +167,13 @@ export default function ImmersionPage() {
                     onClick={() => setGame(g.i)}
                     onMouseEnter={() => setGame(g.i)}
                     aria-pressed={game === g.i}
-                    className={clsx("flex w-full items-baseline justify-between gap-4 py-4 text-left transition-[padding,color] duration-500 ease-[var(--ease-out-expo)]", game === g.i ? "pl-4 text-signal" : "hover:pl-2")}
+                    className={clsx("flex w-full items-baseline justify-between gap-4 py-4 text-left transition-[padding,color] duration-500 ease-[var(--ease-out-expo)]", game === g.i ? "pl-4" : "opacity-55 hover:pl-2 hover:opacity-100")}
                   >
                     <span className="flex items-baseline gap-4">
-                      <span className="label opacity-50">{String(g.i + 1).padStart(2, "0")}</span>
+                      <span className="num">{String(g.i + 1).padStart(2, "0")}</span>
                       <span className="display-soft text-[clamp(1.3rem,2.2vw,2rem)] leading-none">{g.title}</span>
                     </span>
-                    <span className="label hidden text-ink/50 sm:block">{g.focus}</span>
+                    <span className="label hidden font-normal text-ink/70 sm:block">{g.focus}</span>
                   </button>
                 </li>
               ))}
@@ -309,7 +309,7 @@ export default function ImmersionPage() {
                 <ol>
                   {IMMERSION.outcomes.map((x, i) => (
                     <li key={x} className="t-body flex items-baseline gap-3 border-t border-line-ink py-2.5">
-                      <span className="label opacity-50">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="label opacity-65">{String(i + 1).padStart(2, "0")}</span>
                       {x}
                     </li>
                   ))}

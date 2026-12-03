@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import clsx from "clsx";
 import { app, gsap, isTouch } from "@/lib/app";
@@ -64,7 +65,7 @@ function Viewer({ index, onClose, onStep }: { index: number; onClose: () => void
 
   const ring = "flex h-12 w-12 items-center justify-center rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)] transition-colors hover:bg-white/10";
 
-  return (
+  return createPortal(
     <div
       ref={box}
       role="dialog"
@@ -99,7 +100,7 @@ function Viewer({ index, onClose, onStep }: { index: number; onClose: () => void
           <p className="t-body mt-4 max-w-[44ch] text-bone/75">{item.blurb}</p>
           <div className="mt-8 flex items-center gap-3">
             <button type="button" onClick={() => onStep(-1)} aria-label="Previous poster" className={ring}>
-              <Arrow dir="e" className="-scale-x-100" />
+              <Arrow dir="w" />
             </button>
             <button type="button" onClick={() => onStep(1)} aria-label="Next poster" className={ring}>
               <Arrow dir="e" />
@@ -110,7 +111,8 @@ function Viewer({ index, onClose, onStep }: { index: number; onClose: () => void
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

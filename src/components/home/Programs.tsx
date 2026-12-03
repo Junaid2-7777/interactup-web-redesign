@@ -81,9 +81,16 @@ export default function Programs() {
   return (
     <section id="programs" ref={root} className="relative">
       <div ref={pin} className="relative flex flex-col justify-center overflow-hidden py-[12vh] lg:h-[100svh] lg:py-0">
-        <div className="wrap mb-10 flex items-end justify-between gap-6 lg:absolute lg:inset-x-0 lg:top-[calc(var(--nav-h)+1.5rem)] lg:mb-0">
+        <div className="wrap mb-6 flex items-end justify-between gap-6 lg:absolute lg:inset-x-0 lg:top-[calc(var(--nav-h)+1.5rem)] lg:mb-0">
           <Eyebrow n="04" className="text-mute">Programmes</Eyebrow>
           <span className="label hidden font-normal text-mute lg:block">Keep scrolling</span>
+        </div>
+
+        <div className="wrap mb-8 lg:hidden">
+          <h2 className="display t-h2 max-w-[11ch]">{PROGRAMS.length} ways to raise your voice.</h2>
+          <p className="t-lead mt-4 max-w-md text-bone/75">
+            National competitions, leadership tenures, founder circles and wellness rooms. Almost all of it is free.
+          </p>
         </div>
 
         <div
@@ -91,7 +98,7 @@ export default function Programs() {
           className="no-scrollbar flex snap-x snap-mandatory scroll-px-[var(--gutter)] items-stretch gap-4 overflow-x-auto px-[var(--gutter)] will-change-transform lg:snap-none lg:overflow-visible"
           data-lenis-prevent-touch
         >
-          <div className="flex w-[82vw] shrink-0 snap-start flex-col justify-center pr-10 sm:w-[60vw] lg:w-[46vw]">
+          <div className="hidden w-[46vw] shrink-0 flex-col justify-center pr-10 lg:flex">
             <h2 className="display t-h2 max-w-[11ch]">
               {PROGRAMS.length} ways to raise your voice.
             </h2>
@@ -102,7 +109,7 @@ export default function Programs() {
 
           {TRACKS.map((t) => (
             <div key={t.id} className="flex shrink-0 items-stretch gap-4">
-              <div className="flex w-[11rem] shrink-0 snap-start flex-col justify-end py-2 pl-2 lg:w-[13rem] lg:pl-6">
+              <div className="flex w-[9.5rem] shrink-0 snap-start flex-col justify-end py-2 lg:w-[13rem] lg:pl-6">
                 <p className="display t-h3">{t.id}</p>
                 <p className="mt-2 text-[0.9375rem] leading-[1.45] text-bone/60">{t.line}</p>
               </div>

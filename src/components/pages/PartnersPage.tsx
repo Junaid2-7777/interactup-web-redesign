@@ -111,7 +111,7 @@ export default function PartnersPage() {
                 <p className="display text-[clamp(2.8rem,5vw,4.6rem)]"><Counter to={s.value} suffix={s.suffix} /></p>
                 <div>
                   <p className="display-soft text-xl">{s.label}</p>
-                  <p className="label mt-1.5 opacity-60">{s.note}</p>
+                  <p className="label mt-1.5 font-normal opacity-80">{s.note}</p>
                 </div>
               </li>
             ))}
@@ -124,9 +124,9 @@ export default function PartnersPage() {
                 <div key={m.title}>
                   <Rule />
                   <div className="grid grid-cols-12 items-baseline gap-4 py-6">
-                    <p className="display col-span-12 text-4xl text-signal sm:col-span-3">{m.figure}</p>
+                    <p className="display col-span-12 text-4xl sm:col-span-3">{m.figure}</p>
                     <div className="col-span-12 sm:col-span-9">
-                      <p className="label opacity-55">{m.tag}</p>
+                      <p className="label opacity-65">{m.tag}</p>
                       <h4 className="display-soft t-h4 mt-2">{m.title}</h4>
                       <p className="t-body mt-2 max-w-xl text-ink/70">{m.body}</p>
                     </div>

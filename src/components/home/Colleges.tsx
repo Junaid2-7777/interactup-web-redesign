@@ -26,7 +26,7 @@ export default function Colleges() {
                 <div key={c.n}>
                   <Rule />
                   <div className="grid grid-cols-12 gap-4 py-4">
-                    <span className="label col-span-2 pt-1 opacity-50">{c.n}</span>
+                    <span className="label col-span-2 pt-1 opacity-65">{c.n}</span>
                     <p className="display-soft col-span-10 text-xl sm:col-span-4">{c.title}</p>
                     <p className="t-body col-span-10 col-start-3 text-ink/65 sm:col-span-6 sm:col-start-auto">{c.body}</p>
                   </div>
@@ -46,7 +46,7 @@ export default function Colleges() {
             <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {IMMERSION.facts.map((f) => (
                 <li key={f.k} className="rounded-card p-4 shadow-[inset_0_0_0_1px_rgba(8,8,10,0.12)]">
-                  <p className="label opacity-50">{f.k}</p>
+                  <p className="label opacity-65">{f.k}</p>
                   <p className="display-soft mt-2 text-lg leading-tight">{f.v}</p>
                 </li>
               ))}

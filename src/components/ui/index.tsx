@@ -48,8 +48,8 @@ export function TLink({
   );
 }
 
-export function Arrow({ className, dir = "ne" }: { className?: string; dir?: "ne" | "e" | "s" }) {
-  const rot = dir === "ne" ? 0 : dir === "e" ? 45 : 135;
+export function Arrow({ className, dir = "ne" }: { className?: string; dir?: "ne" | "e" | "s" | "w" }) {
+  const rot = dir === "ne" ? 0 : dir === "e" ? 45 : dir === "s" ? 135 : 225;
   return (
     <svg viewBox="0 0 14 14" width="14" height="14" fill="none" className={clsx("btn-ico shrink-0", className)} style={{ rotate: `${rot}deg` }} aria-hidden>
       <path d="M2 12 12 2M4.5 2H12v7.5" stroke="currentColor" strokeWidth="1.6" />
@@ -333,7 +333,7 @@ export function Marquee({ children, className, speed = 32, reverse }: { children
 export function Eyebrow({ n, children, className }: { n?: string; children: ReactNode; className?: string }) {
   return (
     <div className={clsx("label flex items-baseline gap-3", className)}>
-      {n && <span className="num opacity-60">{n}</span>}
+      {n && <span className="num">{n}</span>}
       <span>{children}</span>
     </div>
   );

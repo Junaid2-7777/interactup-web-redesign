@@ -95,7 +95,7 @@ export default function ProgramsPage() {
                 className={clsx("label rounded-full px-5 py-3 transition-colors duration-300", filter === t ? "bg-bone text-ink" : "hover:bg-white/10")}
               >
                 {t}
-                <span className="ml-2 opacity-50">{t === "All" ? PROGRAMS.length : PROGRAMS.filter((p) => p.track === t).length}</span>
+                <span className="num ml-2 opacity-70">{t === "All" ? PROGRAMS.length : PROGRAMS.filter((p) => p.track === t).length}</span>
               </button>
             ))}
           </div>

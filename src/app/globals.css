@@ -114,7 +114,7 @@ body {
   line-height: 1.4;
 }
 .t-mega {
-  font-size: clamp(3.75rem, min(17vw, 21svh), 16rem);
+  font-size: clamp(4rem, min(25vw, 21svh), 16rem);
   line-height: 0.9;
   letter-spacing: -0.04em;
 }

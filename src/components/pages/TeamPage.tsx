@@ -47,15 +47,14 @@ export default function TeamPage() {
           </div>
 
           <Fade as="ul" stagger={0.06} className="mt-14 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
-            {COMMITTEE.map((m, i) => (
+            {COMMITTEE.map((m) => (
               <li key={m.name} className="group" data-cursor={m.name}>
                 <div className="relative">
                   <Avatar name={m.name} img={m.img} className="aspect-[4/5] rounded-card" />
-                  <span className="label absolute left-3 top-3 rounded-full bg-bone/90 px-2.5 py-1 text-ink">{String(i + 1).padStart(2, "0")}</span>
-                  {m.role === "President" && <span className="label absolute right-3 top-3 rounded-full bg-signal px-2.5 py-1 text-ink">President</span>}
+                  {m.role === "President" && <span className="label absolute left-3 top-3 rounded-full bg-bone px-2.5 py-1 text-[0.75rem] text-ink">President</span>}
                 </div>
-                <h3 className="display-soft mt-4 text-2xl leading-none transition-colors duration-500 group-hover:text-signal">{m.name}</h3>
-                <p className="label mt-2 opacity-55">{m.role}</p>
+                <h3 className="display-soft mt-4 text-2xl leading-none">{m.name}</h3>
+                <p className="label mt-2 font-normal opacity-60">{m.role}</p>
                 <p className="t-body mt-2 text-ink/65">{m.traits}</p>
               </li>
             ))}

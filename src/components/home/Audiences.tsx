@@ -67,7 +67,7 @@ export default function Audiences() {
                   <span
                     className={clsx(
                       "display text-[clamp(1.9rem,3.6vw,3.5rem)] leading-[1.05] transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]",
-                      on ? "translate-x-0 opacity-100" : "opacity-30 group-hover:translate-x-1.5 group-hover:opacity-70",
+                      on ? "translate-x-0 opacity-100" : "opacity-[0.46] group-hover:translate-x-1.5 group-hover:opacity-80",
                     )}
                   >
                     {PLURAL[p.short] ?? p.short}

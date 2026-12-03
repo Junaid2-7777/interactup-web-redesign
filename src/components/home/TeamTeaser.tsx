@@ -42,7 +42,7 @@ export default function TeamTeaser() {
             <Avatar name={m.name} img={m.img} className="aspect-[4/5] rounded-card" />
             <figcaption className="mt-3 flex items-baseline justify-between">
               <span className="display-soft text-xl">{m.name}</span>
-              <span className="label opacity-55">{m.role}</span>
+              <span className="label opacity-65">{m.role}</span>
             </figcaption>
           </figure>
         ))}
